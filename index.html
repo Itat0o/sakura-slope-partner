@@ -10,6 +10,7 @@
   <link rel="preload" as="image" href="assets/katou-megumi-hero.jpg">
   <script defer src="js/questions.js"></script>
   <script defer src="js/matcher.js"></script>
+  <script defer src="js/letter.js"></script>
   <script defer src="js/poster.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -37,7 +38,11 @@
       <div class="setup">
         <div class="ornament"><img src="assets/sakura.svg" alt=""></div>
         <h2>动漫伴侣契合度测试</h2>
-        <p class="small">共 25 道情境心理与相处测试题 · 约 3 分钟完成</p>
+        <p class="small">共 25 道情境题 · 生成深度恋爱报告与 TA 的专属情书</p>
+        <div class="nick-box">
+          <label class="nick-label" for="nickInput">你的称呼 <small>（选填，将写入 TA 的亲笔信）</small></label>
+          <input id="nickInput" class="nick-input" type="text" maxlength="12" placeholder="例如：阿昊 / 旅人（留空亦可）" autocomplete="off">
+        </div>
         <fieldset>
           <legend>期望匹配的伴侣方向</legend>
           <label><input type="radio" name="gender" value="female"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M12 16v6M8.5 19h7"/></svg>女生角色</label>
