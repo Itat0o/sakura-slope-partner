@@ -133,7 +133,7 @@ const Matcher = (() => {
     const avoidCounts = map(tagNames, t => sum(o => o.avoidTags.includes(t)?1:0));
     const counts = map(tagNames, t => preferCounts[t] - .55*avoidCounts[t]);
     const tagScores = map(tagNames, t => tagScale[t](counts[t], meanWeight));
-    const vetoed = tagNames.filter(t => avoidCounts[t] >= 2.2 && preferCounts[t] === 0);
+    const vetoed = tagNames.filter(t => avoidCounts[t] >= 1.8 && preferCounts[t] === 0);
     const strongest = tagNames.filter(t => preferCounts[t] > 0).sort((a,b) => tagScores[b] - tagScores[a]);
 
     const selfScores = map(selfKeys, k => sum(o => o.selfType===k ? 1 : 0));
@@ -168,12 +168,12 @@ const Matcher = (() => {
     const extras = [...new Set(c.moePoints.map(m=>moe[m]).filter(t=>t&&!traits.has(t)))];
     const sum = list => list.reduce((s,t) => s + tagScores[t], 0);
     const vetoHits = vetoed.filter(t => traits.has(t)).length;
-    const resonance = (sum(c.canonTags) + .34*sum(extras)) / Math.sqrt(traits.size + .34**2*extras.length) - vetoHits*0.42;
-    const affinity = .5 + .5*Math.tanh(resonance / 2.45);
+    const resonance = (sum(c.canonTags) + .34*sum(extras)) / Math.sqrt(traits.size + .34**2*extras.length) - vetoHits*0.55;
+    const affinity = .5 + .5*Math.tanh(resonance / 2.4);
 
     const matched = strongest.filter(t => traits.has(t) || extras.includes(t));
     const points = c.moePoints.filter(m => matched.includes(moe[m]));
-    const rawScore = 100*(.64*similarity + .36*affinity) - vetoHits*1.8;
+    const rawScore = 100*(.58*similarity + .42*affinity) - vetoHits*2.2;
     const score = calibrate(rawScore);
     const subScores = {
       harmony: calibrateSub(harmonyRaw, 0.42, 0.25),

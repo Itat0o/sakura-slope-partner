@@ -1,6 +1,12 @@
 ﻿'use strict';
 const Quiz = (() => {
-  const chapters = ['初遇与心动频率','日常相处与烟火温度','情绪共鸣与低谷支撑','恋爱张力与灵魂距离','世界观梦想与宿命羁绊'];
+  const chapters = [
+    '气质偏好与性格底色',
+    '日常习惯与生活节奏',
+    '情绪支持与摩擦处理',
+    '恋爱距离与亲密表达',
+    '世界观舞台与理想关系'
+  ];
   const dimensions = 'warmth energy directness dominance intellect domestic playfulness devotion mystery passion'.split(' ');
   const labels = '温柔 元气 坦率 主导 智识 居家 趣味 深情 神秘 热忱'.split(' ');
   const selfTypes = {
@@ -16,6 +22,7 @@ const Quiz = (() => {
     independent:'独立自主', cool_beauty:'清冷气质', deadpan_tease:'冷面吐槽', shy:'害羞', adventurous:'冒险精神', low_drama:'平稳安心'
   };
 
+  // shifts order: warmth energy directness dominance intellect domestic playfulness devotion mystery passion
   function o(text, shifts, prefer, avoid='', self='listener', cue='') {
     const dimWeights = {}, importance = {};
     shifts.split(' ').forEach((v,i) => {
@@ -47,155 +54,360 @@ const Quiz = (() => {
     });
   }
 
-  q('四月的坡道上，风把你的画稿吹散了。捡起最后一张的那个人，怎样开口会让你记住这次相遇？', '四月坡道初遇',
-    o('「这里的透视反了哦。」说完蹲下来，陪我把纸一张张排好。','1 -1 1 0 1 1 2','deadpan_tease quiet_support creative_partner','genki_sunshine','creator','在四月风大的坡道上，比起热闹的寒暄，更偏爱一边冷面点出画稿小问题、一边蹲下来陪你把纸页理齐的默契'),
-    o('「这是你画的？好喜欢！」眼睛亮亮的，追着问我后续。','2 2 2 0 0 0 0 0 0 1','genki_sunshine straightforward','cool_beauty introvert','spark','在画稿被风吹散的初遇里，会被那双毫不掩饰亮起来的眼睛和追问后续的热忱瞬间打动'),
-    o('「下次夹好。」语气有点冷，却把自己唯一的夹子给了我。','-1 -1 -2 1 0 0 0 1','tsundere cool_beauty gap_charm','straightforward','listener','哪怕对方开口语气微冷，也能一眼读懂那枚悄悄递过来的夹子里藏着的别扭善意'),
-    o('「好像在哪里见过这片海。」望向远方，像在回忆很久以前。','0 -2 0 0 0 -1 0 0 2','mysterious heavy_fate','low_drama','wanderer','初见时一句望向远方的似曾相识，就足以让你对一个人身上的故事停下脚步'));
+  // ==================== 第一章：气质偏好与性格底色 (Q1 - Q5) ====================
+  q('第一眼认识一个人时，哪种气质最容易吸引你？', '第一眼气质偏好',
+    o('温柔体贴、笑容很暖，让人觉得特别好亲近',
+      '2 0 1 -1 0 2 -1 1 -1 0', 'gentle_healer homemaker', 'cool_beauty tsundere', 'hearth',
+      '第一眼最容易被温柔爱笑、让人毫无距离感的气质打动'),
+    o('阳光有活力，走到哪里都能把气氛带动起来',
+      '1 2 2 1 -1 0 1 0 -1 2', 'genki_sunshine straightforward', 'introvert cool_beauty', 'spark',
+      '偏爱阳光开朗、能自然带动周围气氛的元气性格'),
+    o('安静清冷、聪明克制，带一点高岭之花的距离感',
+      '-2 -1 -1 1 2 0 -1 1 1 1', 'cool_beauty intellectual', 'genki_sunshine', 'rational',
+      '会被安静清冷、带着一点距离感与理性气场的人吸引'),
+    o('初看平平淡淡不起眼，相处久了才发现很有主见和味道',
+      '1 -1 0 0 1 2 1 1 0 0', 'slice_of_life quiet_support low_drama', 'heavy_fate genki_sunshine', 'listener',
+      '更欣赏初看不张扬、越相处越觉得耐看有主见的日常系气质'));
 
-  q('社团招新快结束了，你在走廊尽头停下脚步。是哪一幕让你想推门进去？', '黄昏社团走廊',
-    o('有人独自在窗边读旧书，听见脚步，默默挪开旁边的书包。','0 -2 -1 -1 1 0 -1','introvert slow_burn','genki_sunshine','listener','路过黄昏的社团活动室时，会为了窗边那个默默挪开书包留出半张座位的人推门进去'),
-    o('排练又跑调了，鼓手笑着敲出四拍，把大家带回同一个节奏。','1 2 1 2 0 0 0 0 0 2','leader genki_sunshine passionate','introvert','spark','站在社团门外时，最向往那种哪怕跑调也能笑着敲出节拍、把所有人重新凝聚起来的感染力'),
-    o('围裙上沾着面粉的前辈，给来晚的人留了一盘热曲奇。','2 0 0 0 0 2','homemaker gentle_healer','heavy_fate','hearth','在忙碌一天的傍晚，总会被围裙沾着面粉、替晚归的人留一盘热曲奇的温柔留住脚步'),
-    o('台上紧张到说不出话的人，一碰到琴弦就像换了个人。','0 -1 -2 -2 0 0 0 0 0 2','shy gap_charm creative_partner','leader','creator','会被平时紧张得说不出整句话、可一碰到热爱的琴弦或画笔就判若两人的光芒深深吸引'));
+  q('两个人平时聊天，你最喜欢对方用哪种方式和你说话？', '日常说话风格',
+    o('坦率直接，喜欢、开心或想念都大大方方直说',
+      '1 1 2 0 0 0 0 1 -1 1', 'straightforward passionate', 'tsundere shy mysterious', 'spark',
+      '喜欢有话直说、把心意大大方方表达出来的坦率沟通'),
+    o('嘴上总爱逞强或嫌弃两句，行动上却比谁都关心你',
+      '-1 1 -2 1 1 0 0 1 0 1', 'tsundere gap_charm protective', 'straightforward', 'listener',
+      '很吃嘴硬心软、嘴上嫌弃行动却处处护着你的傲娇反差'),
+    o('语气平淡地冷面吐槽，两个人像损友一样轻松互怼',
+      '1 -1 1 0 1 2 2 1 0 0', 'deadpan_tease slice_of_life quiet_support', 'heavy_fate genki_sunshine', 'rational',
+      '喜欢平时冷面吐槽、像熟稔损友一样轻松互怼的聊天节奏'),
+    o('带点小恶魔式的调侃捉弄，总爱看你害羞或接不住招的样子',
+      '0 1 0 1 1 1 2 1 0 0', 'playful gap_charm', 'shy', 'wanderer',
+      '对那种游刃有余、爱带着笑意调侃捉弄你的说话方式毫无抵抗力'));
 
-  q('末班电车突然停运，刚认识的同行者提出了一个计划。你更愿意跟谁走？', '末班电车停运夜',
-    o('已经查完三条换乘线路，连步行时间都算好了的人。','0 0 1 2 2 0 -1','intellectual leader','shy','rational','遇到末班车停运的突发状况时，最信赖那个已经把三条备选路线与步行时间都算得清清楚楚的人'),
-    o('指着河堤说「听到烟花声了吗？去看看吧」的人。','0 2 1 0 0 -2 1','adventurous genki_sunshine','low_drama homemaker','wanderer','就算错过末班电车，也愿意跟着那个指着夜空说「去河堤看烟花吧」的人把意外变成冒险'),
-    o('先问我冷不冷，陪我在便利店等家人来接的人。','2 -1 0 -1 0 2 0 1','protective low_drama','adventurous','hearth','在深夜停运的车站外，最让你安心的是先问你冷不冷、陪你在便利店暖光下安稳等候的体贴'),
-    o('提议猜拳，输的人要在回程路上讲一个秘密的人。','0 1 0 1 0 0 2 0 1','playful mysterious','straightforward','wanderer','喜欢把漫长的夜路变成一场猜拳交换秘密的小游戏，在半真半假的玩笑里慢慢拉近距离'));
+  q('在社交场合与人群里，你更倾向哪种类型的伴侣？', '社交与外向度',
+    o('擅长交际、能自然照顾全场，也能带你融入新圈子',
+      '1 2 1 2 0 0 1 0 -1 1', 'genki_sunshine leader', 'introvert shy', 'spark',
+      '欣赏在人群中落落大方、能主动照顾全场气氛的社交能力'),
+    o('有点怕生或社恐，在人多时会紧张，只在你面前彻底放松',
+      '0 -2 -2 -2 0 1 -1 1 0 1', 'shy introvert gap_charm', 'leader genki_sunshine', 'listener',
+      '会格外怜惜在生人面前怕生紧张、唯独对你敞开心扉的慢热性格'),
+    o('不喜欢热闹应酬，更享受安安静静独处或只有两个人的空间',
+      '-1 -2 0 0 1 0 -1 -1 1 -1', 'introvert independent slow_burn', 'genki_sunshine', 'rational',
+      '同样不喜欢嘈杂应酬，偏爱安静不被打扰的二人独处空间'),
+    o('在外成熟可靠、做事滴水不漏，私下却有意想不到的反差一面',
+      '0 0 -1 2 2 1 0 1 2 0', 'leader gap_charm intellectual', 'shy', 'hearth',
+      '着迷于在外独当一面、私下却只对你流露反差一面的成熟伴侣'));
 
-  q('交换联系方式后的第一个深夜，手机亮了。哪条消息会让你忍不住笑出来？', '深夜第一条消息',
-    o('「睡了吗？没事，就是想你了。」','1 0 2 0 0 0 0 1 -1','straightforward devoted','tsundere cool_beauty','spark','深夜屏幕亮起时，最受不了一句不绕弯子的「没事，就是想你了」直直撞进心里'),
-    o('「才没特意去找。」后面是我随口提过的绝版唱片链接。','-1 0 -2 0 0 0 1 1','tsundere devoted','straightforward','listener','看到那句嘴硬的「才没特意去找」后面跟着你随口提过的绝版唱片时，会忍不住笑着看穿这份心意'),
-    o('一张猫趴在作业上的照片，配字「劳动仲裁中」。','0 -1 0 0 1 2 2','deadpan_tease slice_of_life','heavy_fate','hearth','比起刻意的情话，一张猫咪趴在书页上配着「劳动仲裁中」的冷幽默照片更能戳中你的笑点'),
-    o('一段刚写好的旋律，最后几秒有慌忙按错键的声音。','0 -1 -1 -1 0 0 0 0 1 2','creative_partner shy','leader','creator','收到一段带着最后几秒慌乱按错键声响的未完成旋律时，会格外珍惜这份只发给你听的笨拙分享'));
+  q('在恋爱关系里，你觉得最舒服的主导与分工模式是？', '相处主导权',
+    o('对方更有主见和气场，拿不定主意时能稳稳带着你走',
+      '0 1 1 2 1 -1 0 1 1 1', 'leader protective battle_partner', 'shy', 'listener',
+      '在关系里更安心于由更有主见和气场的伴侣在关键时刻拿主意'),
+    o('对方偏软萌温和、容易纠结，让你很想照顾和保护 TA',
+      '2 -1 -1 -2 -1 2 -1 1 -1 0', 'shy gentle_healer', 'leader cool_beauty', 'hearth',
+      '面对温和软萌的人反而会激发你的照顾欲与保护欲'),
+    o('势均力敌、谁也不依附谁，能理性探讨也能互相较劲成长',
+      '-1 0 1 1 2 -1 1 0 0 2', 'intellectual independent battle_partner', 'shy homemaker', 'rational',
+      '追求势均力敌、精神独立且能彼此较劲成长的对等关系'),
+    o('不讲究谁主导谁，顺其自然、平平淡淡商量着来就好',
+      '1 -1 0 0 1 2 0 1 -1 0', 'low_drama slice_of_life quiet_support', 'leader heavy_fate', 'hearth',
+      '不喜欢刻意分强弱主次，更享受平平淡淡商量着来的松弛感'));
 
-  q('文化祭要拍一部短片。和你搭档的那个人，在哪个瞬间最有魅力？', '文化祭短片筹备',
-    o('逐帧挑出穿帮镜头，和我辩到天黑才肯定稿。','-1 0 1 1 2 0 -1 0 0 2','intellectual passionate','low_drama','rational','一起做作品时，最欣赏能逐帧较真、哪怕和你辩论到天黑也不肯向平庸妥协的专业劲头'),
-    o('主演怯场，二话不说披上斗篷，拉着我冲进镜头。','0 2 1 2 0 -1 1','battle_partner adventurous','introvert shy','spark','当现场出现意外冷场时，会被那个二话不说披上斗篷拉着你救场的果敢身影夺走目光'),
-    o('全组散场后还在帮我剪片，递来耳机让我听新配乐。','1 -1 0 -1 0 1 0 1 0 1','quiet_support creative_partner','genki_sunshine','creator','人群散去后的活动室里，默默留下来帮你剪片、递过一只耳机问你新配乐好不好听的夜晚最让你心动'),
-    o('独自去了山顶，带回一段谁都没见过的日出。','0 -1 0 1 0 -2 0 0 2','independent mysterious','homemaker','wanderer','总会被那种独自登顶、带回一段没人见过的破晓日出的独立灵魂所吸引'));
+  q('动漫角色常见的“反差感”里，哪一种最戳你的喜好？', '最戳心的反差类型',
+    o('平时高冷或傲气十足，一被真诚夸奖就耳根通红、不知所措',
+      '-1 0 -2 1 1 0 0 1 1 0', 'tsundere cool_beauty gap_charm', 'straightforward genki_sunshine', 'listener',
+      '最喜欢看平时高冷傲气的人在被真诚夸奖后耳根通红的反差'),
+    o('平日吊儿郎当爱开玩笑，一到关键时刻却比谁都靠谱强大',
+      '-1 2 1 2 1 -1 2 0 1 1', 'playful gap_charm battle_partner', 'shy low_drama', 'wanderer',
+      '对平时爱开玩笑、危急关头却能稳稳扛起一切的王牌反差格外心动'),
+    o('外表温柔文静，遇到认定的事和在乎的人却异常坚韧果断',
+      '2 -1 0 0 0 1 -1 2 0 1', 'gentle_healer devoted protective', 'playful', 'hearth',
+      '欣赏外表温和柔软、内心却在守护重要之人时无比坚韧的品格'),
+    o('不需要刻意反差，表里如一、纯粹真诚就最打动我',
+      '2 1 2 -1 -1 1 0 0 -2 1', 'straightforward genki_sunshine low_drama', 'mysterious gap_charm', 'spark',
+      '比起复杂多面的伪装，更偏爱表里如一、澄澈坦荡的纯粹性格'));
 
-  q('周六醒来已经十点，窗外正下梅雨。你最期待两个人怎么消磨这一天？', '梅雨季的周六',
-    o('冰箱里剩什么就煮什么，最后窝在沙发上看老番。','1 -1 0 0 0 2 0 0 -1','homemaker slice_of_life low_drama','adventurous heavy_fate','hearth','在梅雨淅沥的周六早晨，只想把冰箱剩菜煮一锅热腾腾的料理、两个人窝在沙发上看老番消磨一整天'),
-    o('各占书桌一角，偶尔交换一本刚读到精彩处的书。','0 -2 0 -1 1 1 -1','introvert independent','genki_sunshine','rational','觉得最舒服的雨天相处，是各占书桌一角互不打扰、偶尔把读到精彩处的那一页推给对方看'),
-    o('把客厅布置成摄影棚，一起试妆还原最喜欢的角色。','1 2 1 0 0 0 1 0 0 2','creative_partner genki_sunshine','introvert','creator','哪怕窗外下着雨，也想把客厅折腾成临时摄影棚，兴致勃勃地一起还原喜欢的作品与点子'),
-    o('穿上雨衣坐反方向的巴士，在陌生小镇随意下车。','0 1 0 1 0 -2 1 0 1','adventurous','homemaker low_drama','wanderer','下雨的周末反而想披上雨衣坐上反方向的巴士，和喜欢的人在没去过的小站随机下车'));
+  // ==================== 第二章：日常习惯与生活节奏 (Q6 - Q10) ====================
+  q('难得周末两天完全空闲，你最想和伴侣怎么度过？', '理想周末安排',
+    o('宅在家里做顿好菜，窝在沙发上追番、打游戏，彻底放松',
+      '2 -1 0 -1 0 2 0 0 -1 -1', 'homemaker slice_of_life low_drama', 'adventurous', 'hearth',
+      '周末最向往宅在家里做顿热饭、并肩窝在沙发上追番休息的安逸'),
+    o('出门约会逛街、看展或打卡新店，把假期过得充实热闹',
+      '1 2 1 0 0 0 2 0 -1 1', 'genki_sunshine playful slice_of_life', 'introvert', 'spark',
+      '放假喜欢出门约会探店，和伴侣把周末过得鲜活热闹'),
+    o('待在同一间屋子里各做各的事，互不打扰但随时能搭句话',
+      '-1 -2 0 0 1 1 -1 0 0 0', 'introvert independent quiet_support', 'genki_sunshine', 'rational',
+      '觉得待在同一空间各忙各的事、安静不黏腻才是最舒服的周末状态'),
+    o('临时买张车票去周边城市或郊外走走，享受未知的小旅行',
+      '0 1 1 1 0 -2 1 0 1 1', 'adventurous independent', 'homemaker low_drama', 'wanderer',
+      '一有空闲就想和喜欢的人出门远行，去没去过的地方看新风景'));
 
-  q('第一次一起做便当，玉子烧糊了。对方接下来的反应，你最吃哪一套？', '厨房里的焦糊玉子烧',
-    o('轻轻接过锅铲，手把手教我控制火候。','2 0 0 1 1 2 -1','gentle_healer homemaker','tsundere','hearth','不小心把玉子烧煎糊时，最眷恋对方温和接过锅铲、站在身后手把手教你调小火候的耐心'),
-    o('一本正经地宣布新品「炭烧限定」，自己先咬了一口。','1 0 0 0 0 1 2 1','deadpan_tease gap_charm','cool_beauty','listener','面对煎糊的便当，最吃那种一本正经命名为「炭烧限定」还率先替你咬下一口的冷面温柔'),
-    o('边数落我笨手笨脚，边把自己那份完好的推过来。','-1 1 -2 1 0 1 0 1','tsundere protective','straightforward','listener','嘴上嫌弃你笨手笨脚、手却诚实地把那份金黄完好的玉子烧推到你面前的反差最让你招架不住'),
-    o('拿出计时器，兴致勃勃地要和我做一组对照实验。','0 1 1 0 2 0 0 0 0 1','intellectual playful','shy','rational','连煎糊一次料理都能拿出秒表和你兴致勃勃做起火候对照实验的理科式浪漫最合你的胃口'));
+  q('放到柴米油盐的日常生活里，你更偏爱哪种生活状态的伴侣？', '家务与生活能力',
+    o('厨艺和家务都很拿手，能把三餐起居照顾得温暖妥帖',
+      '2 0 0 0 0 2 -1 1 -1 0', 'homemaker gentle_healer protective', 'adventurous', 'hearth',
+      '很眷恋伴侣擅长料理与家务、把三餐起居都打理得热气腾腾的踏实感'),
+    o('生活上有点天然呆或小迷糊，偶尔需要你帮忙搭把手',
+      '1 -1 -1 -2 -2 0 0 1 0 1', 'shy creative_partner gap_charm', 'leader intellectual', 'listener',
+      '觉得伴侣在生活里带点天然呆或小迷糊、需要你搭把手反而格外可爱'),
+    o('做事井井有条，擅长查攻略、管预算，把生活安排得明明白白',
+      '-1 0 1 2 2 1 -1 0 0 0', 'intellectual leader homemaker', 'playful', 'rational',
+      '信赖在生活里做事井井有条、能把攻略与规划安排得明明白白的靠谱感'),
+    o('不讲究精致家务，两个人随便吃点便利店或外卖也能乐在其中',
+      '1 -1 1 0 1 2 1 1 0 0', 'slice_of_life deadpan_tease low_drama', 'heavy_fate', 'creator',
+      '不在意家务精不精致，觉得一起吃顿便利店或外卖也能聊得很开心'));
 
-  q('你们终于有了一间共用的小屋。回家打开灯，最想看到哪个角落？', '推开灯亮起的小屋',
-    o('贴满车票和手绘地图的墙，还有两只随时能出发的背包。','0 1 0 0 0 -2 0 0 1 1','adventurous battle_partner','homemaker','wanderer','梦想中的共同小屋里，要有一面贴满远行车票与地图的墙，和两只随时能并肩出发的背包'),
-    o('按季节换花的餐桌，杯子底下压着今天的留言。','2 0 1 0 0 2 0 1','homemaker devoted','independent','hearth','推门亮灯时，最想看见按季节换上鲜花的餐桌，和玻璃杯底下压着的一张手写日常便签'),
-    o('两扇能关上的工作室门，门口各挂着请勿打扰的小牌。','-1 -1 1 1 1 0 -1','independent introvert','devoted','rational','哪怕住在同一屋檐下，也珍视两扇能安心关上的书房门与彼此独立专注的留白空间'),
-    o('装满奇怪道具的百宝箱，每周随机抽一件玩新游戏。','0 2 0 0 0 0 2 0 1','playful gap_charm','cool_beauty','spark','希望家里永远留着一只装满稀奇点子的百宝箱，把平淡的每一周都过得像开盲盒一样有趣'));
+  q('两个人平时相处，你最希望在哪类事情上有共同语言？', '共同兴趣与话题',
+    o('音乐、绘画、写作或手工等创作爱好，能一起打磨作品或审美共鸣',
+      '0 0 -1 -1 1 0 0 1 0 2', 'creative_partner passionate', 'leader', 'creator',
+      '格外看重在音乐、绘画或写作等创作审美上的灵魂共鸣'),
+    o('读书、推理、科技或深度话题，能聊得进理性的观点与思考',
+      '-2 -1 0 1 2 0 0 1 1 1', 'intellectual cool_beauty', 'genki_sunshine', 'rational',
+      '希望伴侣头脑清醒敏锐，能接得住深度阅读与理性思辨的话题'),
+    o('美食探店、日常趣事与生活吐槽，再琐碎的小事也能聊得津津有味',
+      '1 1 1 -1 -1 2 2 0 -1 -1', 'slice_of_life playful deadpan_tease', 'heavy_fate cool_beauty', 'hearth',
+      '最享受围绕美食与生活琐事展开、永远不会冷场的日常闲聊'),
+    o('运动、户外或并肩攻克难关，比起坐着聊天更喜欢一起流汗行动',
+      '1 2 2 1 -1 -2 0 1 -1 2', 'battle_partner adventurous genki_sunshine', 'introvert shy', 'spark',
+      '比起单纯坐着清谈，更喜欢在运动或并肩挑战难关的行动中培养默契'));
 
-  q('放学后常去的咖啡馆要关门了。对方想给店主留份礼物，你喜欢哪个点子？', '老咖啡馆告别礼',
-    o('召集所有熟客，办一场热热闹闹的告别演出。','1 2 1 2 0 0 0 0 0 1','leader genki_sunshine','introvert shy','spark','与重要据点告别时，喜欢召集所有朋友办一场热热闹闹、不留遗憾的告别演出'),
-    o('把这些年画在餐巾纸上的小漫画订成一本书。','1 -1 0 0 0 2 1 1','creative_partner slice_of_life','heavy_fate','creator','懂得把零散画在餐巾纸上的日常小涂鸦装订成册，把细碎时光妥帖收好'),
-    o('悄悄留下手写的感谢信，趁店主读到前赶紧走。','1 -2 -2 -1 0 0 -1','shy quiet_support','leader straightforward','listener','表达心意时总带着一点害羞的克制，宁可悄悄放下一封认真手写的信再快步离开'),
-    o('复原开店第一天的菜单，连旧招牌的字体都考据过。','0 -1 0 1 2 1 0 0 0 2','intellectual passionate','playful','rational','连准备一份纪念礼都会悄悄考据到开店初年的字体与配方，用极致的用心代替煽情'));
+  q('纪念日或生日互送礼物时，哪种心意最能打动你？', '礼物与仪式感',
+    o('平时默默记下你缺什么，送一件实用、刚好合你心意的日常物品',
+      '1 -1 1 0 1 2 -1 1 -1 0', 'quiet_support homemaker low_drama', 'playful', 'hearth',
+      '比起花哨排场，更会被对方默默观察你日常所需、送出实用礼物的细心打动'),
+    o('花了很多时间亲手做的点心、围巾或手写卡片，笨拙却满是诚意',
+      '2 -1 -1 -1 -1 2 -1 2 0 1', 'gentle_healer devoted shy', 'cool_beauty independent', 'listener',
+      '最珍惜对方花心思亲手制作的礼物与字句里藏不住的笨拙真心'),
+    o('嘴上说着“顺手买的别多想”，其实买下了你念叨很久的东西',
+      '-1 0 -2 1 0 0 1 2 0 0', 'tsundere gap_charm devoted', 'straightforward', 'listener',
+      '拆开那份嘴上说「顺手买的」实则记挂了你许久的礼物时最容易心软'),
+    o('精心策划一场充满惊喜的约会或短途出行，给你十足的仪式感',
+      '1 2 1 2 0 -1 2 1 1 1', 'playful adventurous leader', 'low_drama introvert', 'wanderer',
+      '在重要的纪念日里，依然会被充满惊喜与仪式感的浪漫安排击中心脏'));
 
-  q('两个人的日程突然都忙起来了。这样的一个月，怎样联系最舒服？', '忙碌月的联络频率',
-    o('各自专心忙，周日再慢慢聊，一周没消息也不胡思乱想。','0 -1 0 0 0 1 -1 -2','independent low_drama','devoted heavy_fate','rational','在各自忙碌的日子里，喜欢互不捆绑、哪怕隔几天再慢慢聊也无需患得患失的松弛信任'),
-    o('每天打个短电话，想念和疲惫都直接说。','1 0 2 0 0 1 0 1 -1','straightforward slice_of_life','tsundere mysterious','spark','就算日程再满，也希望每天留几分钟通个短电话，把想念与疲惫都坦率说给彼此听'),
-    o('不催回复，但每次加班出来，路灯下总有熟悉的身影。','1 -1 -1 0 0 0 0 2','quiet_support devoted','independent','listener','从不催促消息回复，却会为晚归路灯下那个安静等你的熟悉身影瞬间心软'),
-    o('每天发一道只有我们懂的暗号，凑齐就能解锁周末约会。','0 1 0 1 1 0 2 0 1','playful mysterious','low_drama','creator','再忙也想保留一点只有两个人懂的暗号与仪式感，像攒印章一样期待周末重逢'));
+  q('如果有一段时间两个人都忙得不可开交，你觉得最舒服的联系频率是？', '忙碌期相处节奏',
+    o('每天睡前留十几分钟通个话或发消息互道晚安，心里才踏实',
+      '2 0 2 0 0 2 0 1 -1 0', 'straightforward slice_of_life devoted', 'independent cool_beauty', 'hearth',
+      '再忙也希望每天睡前留出几分钟互道晚安、稳稳确认彼此的陪伴'),
+    o('各自专心忙手头的事，几天不联系也完全信任、不用刻意找话题',
+      '-1 -2 0 0 1 0 -1 -1 1 0', 'independent low_drama cool_beauty', 'genki_sunshine', 'rational',
+      '忙碌时偏爱互不打扰、哪怕隔几天不联系也无需患得患失的独立信任'),
+    o('线上不怎么多聊，但会默默替你带饭、留灯或算好时间去接你',
+      '1 -1 -1 1 0 1 -1 2 0 0', 'quiet_support protective homemaker', 'playful', 'listener',
+      '在忙碌疲惫的日子里，最感动于不多废话却默默替你留饭或接你回家的行动'),
+    o('忙里偷闲随时甩来搞笑吐槽或表情包，几句话就能帮彼此回血',
+      '0 2 1 0 0 1 2 -1 -1 0', 'playful deadpan_tease genki_sunshine', 'heavy_fate introvert', 'spark',
+      '喜欢在高压忙碌间隙随时互甩几句搞笑吐槽、瞬间帮彼此回血的轻松感'));
 
-  q('努力了半年的选拔落榜了。坐在空荡荡的看台上，你希望身边的人怎么做？', '落榜后的空看台',
-    o('什么也不问，把外套披在我身上，陪我坐到灯灭。','2 -2 -1 -1 0 0 -1 1','gentle_healer quiet_support','genki_sunshine','listener','在努力落空的低谷夜晚，不需要大道理，最需要一件轻轻披上肩头的外套和陪你坐到球场灯灭的沉默'),
-    o('翻开记录本，指出我没注意到的进步和下一步练法。','0 0 1 1 2 0 -1 0 0 1','intellectual leader','shy','rational','跌倒时不想要空洞的安慰，更感激那个翻开笔记客观指出你的进步、陪你拆解下一步怎么赢回来的伙伴'),
-    o('拉我站起来，朝空球场把不甘心全喊出来。','1 2 2 1 0 0 0 0 0 2','genki_sunshine passionate','cool_beauty introvert','spark','不甘心堵在胸口时，最渴望有人一把拉起你的手，陪你朝着空旷球场把委屈痛痛快快喊出来'),
-    o('「明早六点，老地方。」从此每天都陪我练。','-1 -1 1 1 0 -1 -1 2','cool_beauty battle_partner','playful','creator','比起言语安慰，一句简短的「明早六点，老地方」和此后日复一日并肩陪练的行动更能给你力量'));
+  // ==================== 第三章：情绪支持与摩擦处理 (Q11 - Q15) ====================
+  q('当你遇到挫折、情绪跌到谷底时，最希望伴侣怎么安慰你？', '低谷期的情绪价值',
+    o('温柔地抱住你、耐心听你把委屈说完，无条件包容你的脆弱',
+      '2 -1 0 -1 -1 1 -1 2 -1 0', 'gentle_healer devoted quiet_support', 'cool_beauty deadpan_tease', 'listener',
+      '情绪跌入谷底时，最需要一个不讲大道理的温柔拥抱和无条件倾听'),
+    o('冷静帮你梳理问题卡在哪里，一起想出切实可行的破局办法',
+      '-1 0 1 2 2 0 -1 0 0 1', 'intellectual leader cool_beauty', 'shy gentle_healer', 'rational',
+      '受挫时比起感性哄劝，更信赖对方冷静帮你拆解难题、找到破局思路'),
+    o('拉你出门吃顿大餐或吹吹风，用满满的元气把你的阴霾冲散',
+      '1 2 2 1 -1 -1 1 0 -1 2', 'genki_sunshine passionate straightforward', 'introvert cool_beauty', 'spark',
+      '心情低落时最希望有人一把拉你出门吃顿好的，用明朗活力带你走出低气压'),
+    o('不追问也不刻意煽情，像平时一样安静陪在旁边等你自己缓过来',
+      '1 -2 0 0 1 2 0 1 0 0', 'quiet_support introvert low_drama', 'genki_sunshine leader', 'rational',
+      '难过时不想被追问，最感激对方不声不响陪在旁边给你留出缓神的空间'));
 
-  q('因为一句无心的话，你们第一次吵架了。哪种和好方式最能打动你？', '第一次争执之后',
-    o('当晚就敲门，坦白哪句话伤了心，也听我讲完。','1 0 2 1 0 0 -1 0 -1','straightforward low_drama','tsundere mysterious','spark','有了误会绝不想隔夜冷战，最珍视当晚就敲开房门、把委屈和在乎都摊开讲清楚的坦诚'),
-    o('隔天别过脸递来两盒牛奶，小声说「昨天是我不好」。','0 -1 -2 -1 0 1 0 1','tsundere shy','straightforward leader','listener','看到对方隔天别过微红的脸递来两盒牛奶、小声咕哝「昨天是我不好」时，再大的脾气都会瞬间消散'),
-    o('把吵架过程画成四格漫画，最后一格留给我填。','0 1 0 0 1 0 2','playful creative_partner','cool_beauty','creator','喜欢用四格漫画留出最后一格空白的幽默台阶，温柔化解掉面对面认错的紧绷'),
-    o('约好各自冷静一天，再认真讨论以后相处的边界。','-1 -1 1 1 2 0 -1 -1','independent intellectual','genki_sunshine','rational','面对分歧时习惯先给彼此留出一天冷静梳理情绪，再心平气和地约定往后的边界'));
+  q('两个人因为意见不合闹了别扭，你最认可哪种和好方式？', '争执与矛盾化解',
+    o('不冷战不过夜，当天就把各自在意的点摊开讲清楚',
+      '1 1 2 1 0 1 -1 1 -1 0', 'straightforward low_drama', 'tsundere mysterious', 'spark',
+      '遇到分歧绝不想冷战过夜，最看重当天就把心结摊开讲明白的坦诚'),
+    o('先各自冷静半天平复情绪，再心平气和地按逻辑商量对策',
+      '-1 -1 1 1 2 0 -1 -1 0 0', 'intellectual independent cool_beauty', 'genki_sunshine', 'rational',
+      '产生矛盾时习惯先给彼此留出冷静期，等情绪平复后再理性沟通边界'),
+    o('对方先嘴硬撑一会儿，没过多久又别别扭扭找借口凑过来递台阶',
+      '-1 0 -2 0 0 1 0 1 0 0', 'tsundere shy gap_charm', 'straightforward cool_beauty', 'listener',
+      '看到对方明明嘴硬、却又很快别别扭扭主动凑过来递台阶的样子就会立刻消气'),
+    o('用一句恰到好处的玩笑或美食给彼此台阶下，轻松翻篇不较真',
+      '1 1 0 0 0 1 2 -1 0 0', 'playful deadpan_tease slice_of_life', 'heavy_fate', 'hearth',
+      '喜欢用一句幽默玩笑或一顿好吃的给彼此顺势递台阶，不抓着小摩擦死磕'));
 
-  q('社团群里有人误解了你，消息越刷越快。你最希望对方站在哪个位置？', '风波与误解之中',
-    o('第一个站出来叫停争论，替我挡住恶意揣测。','0 1 2 2 0 0 0 1','protective leader','shy introvert','hearth','身处流言与误解旋涡时，那个第一时间站出来替你挡住恶意揣测的背影最让你有安全感'),
-    o('冷静甩出原始记录，一句话点破矛盾。','-1 -1 1 1 2 0 1','cool_beauty deadpan_tease','genki_sunshine','rational','欣赏不动声色甩出事实记录、用一句精准冷冽的话直接终结无谓争吵的利落'),
-    o('私聊问我还好吗，陪我整理好要说的话。','2 -1 0 -1 0 1 0 1','quiet_support gentle_healer','leader','listener','比起在众人面前替你出头，更感动于第一时间发来私聊问你还好吗、陪你慢慢理顺心情的细腻'),
-    o('相信我能处理好，等我发出信号才一起行动。','0 0 0 0 0 -1 -1 1 1','independent battle_partner','protective','rational','看重并肩作战时「相信你能独当一面、但只要你给信号随时支援」的对等尊重'));
+  q('反过来，当伴侣自己遇到压力或难关时，哪种反应最让你心疼又心动？', '伴侣面对压力的状态',
+    o('不再逞强，红着眼眶向你撒娇求助、全心全意依赖你',
+      '2 0 0 -2 -1 1 -1 2 -1 0', 'shy gentle_healer devoted', 'independent leader', 'hearth',
+      '当对方放下防备、毫无保留依赖并需要你的时候，最能触动你的保护欲'),
+    o('在外人面前依旧强势稳重，唯独关上门面对你时才露出疲态',
+      '-1 -1 -1 2 2 0 -1 1 2 0', 'leader cool_beauty gap_charm', 'genki_sunshine', 'listener',
+      '最心疼那个在外人面前无所不能、唯独关起门在你面前才肯卸下坚强的人'),
+    o('咬牙扛住压力不服输，擦干眼泪后拉着你一起继续死磕目标',
+      '0 2 1 1 0 -1 0 1 -1 2', 'passionate battle_partner creative_partner', 'low_drama', 'creator',
+      '会被那种不肯向挫折低头、擦干眼泪继续为热爱全力以赴的韧劲深深感染'),
+    o('情绪一如既往地稳定淡然，天大的事也能波澜不惊地慢慢化解',
+      '1 -1 0 0 1 2 1 1 0 0', 'low_drama quiet_support deadpan_tease', 'genki_sunshine', 'rational',
+      '格外安心于伴侣遇到风浪依然情绪稳定、举重若轻把难题慢慢抚平的定力'));
 
-  q('凌晨两点，对方罕见地卸下了平日的伪装。哪一面让你更想靠近？', '凌晨两点的卸防瞬间',
-    o('总爱逗我笑的人，忽然认真讲起最害怕失去的东西。','1 1 1 0 0 0 2 1 1','playful gap_charm','low_drama','listener','当那个平时总爱开玩笑逗你开心的人在深夜罕见地垂下眼、认真说起害怕失去的东西时，你最想伸手抱住TA'),
-    o('看似无所不能的人，第一次问「我也可以依赖你吗？」','-1 0 -1 2 1 0 -1 0 1','leader gap_charm','shy','listener','当那个在外人面前无所不能的强者唯独向你露出疲态、轻声问「我也可以依赖你吗」时，最能触动你的心弦'),
-    o('沉默寡言的人，把珍藏多年的旧信一封封摊开。','0 -2 -1 0 0 0 -1 1 2','introvert heavy_fate slow_burn','genki_sunshine','wanderer','愿意花很长的时间，去等一个沉默慢热的人把珍藏多年的旧信与心事一封封向你摊开'),
-    o('永远温柔的人，这次哭着说想被好好抱一下。','2 0 2 -1 0 0 0 1','gentle_healer straightforward','tsundere cool_beauty','hearth','总在照顾别人的温柔灵魂终于肯在你面前掉眼泪、坦率说想被抱一下的时刻，最让你想拼尽全力珍惜'));
+  q('如果你在外面受了委屈或被人恶意针对，伴侣怎么做最合你心意？', '护短与支持方式',
+    o('第一时间站到你身前霸气护短，绝不允许任何人欺负你',
+      '0 1 2 2 -1 -1 0 2 0 2', 'protective leader battle_partner', 'shy introvert', 'spark',
+      '受委屈时最心动于对方第一时间站到你身前霸气护短的坚定背影'),
+    o('不动声色抓出对方的逻辑漏洞与证据，一句话帮你有理有据反击',
+      '-2 -1 1 1 2 0 1 0 1 0', 'intellectual cool_beauty deadpan_tease', 'genki_sunshine gentle_healer', 'rational',
+      '欣赏不动声色抓住关键证据、用精准犀利的逻辑替你漂亮反击的头脑'),
+    o('不急着在人前争吵，私下第一时间握住你的手安抚好你的心情',
+      '2 -1 -1 -1 0 2 -1 1 -1 0', 'gentle_healer quiet_support homemaker', 'leader battle_partner', 'listener',
+      '比起当众替你吵架，更贪恋私下第一时间握紧你的手、温柔安抚你情绪的体贴'),
+    o('相信你有能力自己解决，同时做好准备随时配合你的下一步行动',
+      '0 0 0 0 1 -1 0 1 1 1', 'independent battle_partner', 'protective shy', 'rational',
+      '喜欢那种「相信你能独当一面，但只要需要随时并肩出手」的默契尊重'));
 
-  q('你想放弃筹备已久的梦想。雨声里传来一句话，你希望听见哪句？', '雨夜里的梦想十字路口',
-    o('「就算换一条路，回家也一直有热饭。」','2 -1 0 0 0 2 0 1','homemaker gentle_healer','battle_partner','hearth','在摇摆想退缩的雨夜，一句「就算换条路走，回家也永远有热饭」的兜底温柔最让你眼眶发烫'),
-    o('「你骗得过别人，骗不过我。再试一次，我陪你。」','0 1 2 1 0 0 0 2 0 2','devoted passionate','low_drama independent','creator','在快要向现实低头时，最需要那个一眼看穿你的不甘心、坚定说「再试一次，我陪你」的同路人'),
-    o('「决定权在你。想清楚之前，不必向任何人交代。」','-1 -1 1 0 1 0 -1 -1','independent cool_beauty','devoted','rational','迷茫时最感激不替你做决定、替你挡开外界催促并留出独立思考空间的清醒支持'),
-    o('「那就先去拯救世界吧，顺路再想想。」','0 1 0 0 0 -2 2 0 1','adventurous deadpan_tease','homemaker','wanderer','喜欢用一句举重若轻的玩笑把沉重的焦虑揉碎，拉着你先去吹吹风看看更大世界的人'));
+  q('从整体感情氛围来看，你内心最偏爱哪种温度的恋爱？', '感情浓度偏好',
+    o('平淡安稳、几乎没有大起大落，像温水一样舒服长久',
+      '1 -1 0 0 0 2 0 0 -1 0', 'low_drama slice_of_life homemaker', 'heavy_fate', 'hearth',
+      '打心底偏爱没有大起大落、像温水一样安稳踏实的细水长流'),
+    o('热烈明快，每天都能感受到满满的开心、夸奖与直球爱意',
+      '2 2 2 0 -1 0 1 1 -2 2', 'genki_sunshine straightforward passionate', 'cool_beauty introvert slow_burn', 'spark',
+      '向往热烈明朗、每天都有直球爱意与笑声回应的高甜氛围'),
+    o('带点欢喜冤家式的斗嘴、傲娇与试探，日常充满小火花',
+      '-1 1 -1 1 1 1 2 0 0 1', 'tsundere playful deadpan_tease', 'low_drama gentle_healer', 'creator',
+      '觉得恋爱里带点欢喜冤家式的斗嘴与小试探才更有火花和趣味'),
+    o('深沉唯一、认定彼此就不计代价，哪怕跨越漫长时光与宿命',
+      '0 -1 0 1 0 -2 -1 2 2 1', 'heavy_fate devoted mysterious', 'low_drama slice_of_life', 'wanderer',
+      '内心深处依然渴望跨越时间与风浪、把彼此视作唯一归宿的深刻羁绊'));
 
-  q('夏日祭最后一束烟花升空，周围吵得什么也听不清。你期待怎样的告白？', '夏日祭终场烟花',
-    o('等烟花停了，再清清楚楚地说一遍「我喜欢你」。','1 1 2 1 0 0 0 1 -1 1','straightforward passionate','tsundere shy','spark','在夏日祭喧嚣散去的余温里，最期待对方认真看着你的眼睛、不借烟花掩护清清楚楚说出的那句喜欢'),
-    o('小指悄悄勾住我的手，走了很远都没松开。','1 -2 -2 -1 0 0 0 1','shy slow_burn','straightforward genki_sunshine','listener','比起大声告白，烟花下悄悄勾住你的小指、走过整条长街都没松开的安静温度更让你心跳加速'),
-    o('「猜猜我喜欢谁？提示是，现在正脸红的那个。」','0 1 0 1 0 0 2','playful','cool_beauty','spark','连心动告白都带着狡黠笑意的那句「提示是现在正脸红的那个」，最能让你在烟花夜乱了呼吸'),
-    o('递来一枚旧护符，说上一次错过我，已经等了太久。','0 -1 0 0 0 -1 -1 2 2','heavy_fate mysterious','low_drama slice_of_life','wanderer','会被那种跨越漫长时光递来旧护符、仿佛在无数次擦肩后终于重逢的宿命深情击中灵魂'));
+  // ==================== 第四章：恋爱距离与亲密表达 (Q16 - Q20) ====================
+  q('从暧昧走向确定关系的过程，哪种节奏最吸引你？', '确认关系的节奏',
+    o('不搞弯弯绕绕的拉扯，确认心动就干脆利落地直球表白',
+      '1 2 2 1 -1 0 0 1 -1 1', 'straightforward genki_sunshine', 'tsundere slow_burn shy', 'spark',
+      '在感情确认上讨厌暧昧拉扯，最欣赏看准心意就干脆表白的直球果敢'),
+    o('两个人都有些骄傲好强，在双向试探与斗智中一步步挑明心意',
+      '-1 0 -2 2 2 0 2 1 1 1', 'tsundere intellectual playful', 'straightforward low_drama', 'rational',
+      '很享受两个聪明又好强的人在双向试探与交锋中慢慢挑明心意的张力'),
+    o('从合拍的朋友或搭档做起，在日复一日的陪伴里自然走到一起',
+      '1 -1 0 -1 0 2 1 0 -1 0', 'slow_burn slice_of_life quiet_support', 'heavy_fate', 'hearth',
+      '更相信从合拍搭档做起、在日常相处中自然水到渠成的慢热感情'),
+    o('性格害羞内敛，酝酿了很久才红着脸鼓起勇气向你靠近一小步',
+      '1 -2 -2 -2 0 1 -1 1 0 0', 'shy slow_burn introvert', 'leader straightforward', 'listener',
+      '会被害羞慢热的人鼓起全部勇气、红着脸向你迈出一小步的真诚深深打动'));
 
-  q('同学问起你们的关系。对方在众人面前的哪种反应，会让你偷偷心动？', '众人面前的关系提问',
-    o('大方牵起我的手，笑着把我介绍给所有朋友。','2 2 2 1 0 0 0 0 -1','genki_sunshine straightforward','tsundere shy','spark','被旁人问起关系时，最喜欢对方毫不遮掩地牵起你的手、笑着把你介绍给全世界的光明正大'),
-    o('嘴上说「关你什么事」，耳朵却红得藏不住。','-1 0 -2 1 0 0 0 0 1','tsundere gap_charm','straightforward','listener','看到对方嘴上逞强回一句「关你什么事」、耳根却一直红到脖子上的纯情反差，会忍不住在心里偷笑'),
-    o('淡淡一句「固定饭搭子」，顺手挑走我不吃的葱。','1 -1 0 0 0 2 2 1','deadpan_tease slice_of_life','heavy_fate','hearth','嘴上云淡风轻地说是「固定饭搭子」、筷子却极其自然替你挑走碗里葱花的日常默契最戳中你'),
-    o('先看向我，等我点头才说出我们的小秘密。','1 -1 -1 -1 0 0 -1 1 1','quiet_support slow_burn','leader','rational','在公开关系前会先投来征询目光、等确认你点头才微笑着承认的细致尊重，最让你感到被珍视'));
+  q('在熟人或朋友面前，你更喜欢伴侣怎么表现你们的关系？', '公开场合的亲密度',
+    o('大大方方牵手并肩，毫不遮掩地向身边人宣告你们是一对',
+      '2 2 2 1 -1 0 0 1 -2 1', 'straightforward genki_sunshine', 'tsundere shy cool_beauty', 'spark',
+      '喜欢在朋友面前也大大方方牵手、毫不遮掩彼此关系的坦荡安全感'),
+    o('人前嘴硬害羞装作普通关系，一到私下独处就忍不住黏过来',
+      '-1 0 -2 0 0 0 0 1 1 0', 'tsundere shy gap_charm', 'straightforward', 'listener',
+      '偏爱人前害羞嘴硬装镇定、私下独处却悄悄黏过来的反差亲密'),
+    o('不刻意秀恩爱，但顺手递水、挑走忌口菜的细节全是默契',
+      '1 -1 0 0 0 2 1 1 -1 -1', 'slice_of_life quiet_support deadpan_tease', 'heavy_fate', 'hearth',
+      '比起高调秀恩爱，更喜欢不声不响替你挑走忌口食物的自然默契'),
+    o('在外保持克制得体的分寸感，把温柔只留给两个人的私密时刻',
+      '-2 -1 0 1 2 0 -1 1 2 0', 'cool_beauty independent mysterious', 'genki_sunshine', 'rational',
+      '欣赏在公共场合保持得体分寸、把深情只留给二人私密时刻的克制感'));
 
-  q('约会途中遇见对方从前喜欢过的人。你更欣赏怎样的安全感？', '偶遇过往的瞬间',
-    o('主动讲清那段过去，再认真告诉我现在的选择。','1 0 2 0 0 0 -1 2 -1','straightforward devoted','mysterious tsundere','spark','在感情里最看重毫不隐瞒讲清过往、再郑重确认「现在与未来只选择你」的笃定安全感'),
-    o('礼貌寒暄后自然道别，一切和平常一样。','0 -1 0 0 0 1 -1 -1','low_drama independent','heavy_fate','rational','欣赏礼貌得体寒暄后自然翻篇、不把过去变成戏剧化拉扯的成熟与从容'),
-    o('突然凑过来问「吃醋了吗」，笑着把手握得更紧。','0 1 0 1 0 0 2 1','playful protective','cool_beauty','hearth','哪怕有一点小微妙，只要对方笑着凑过来问一句「吃醋了吗」再把你的手握得更紧，就能瞬间化作甜蜜'),
-    o('当时一脸淡定，回家才笨拙地解释了半小时。','-1 -1 -2 0 1 1 0 1','cool_beauty gap_charm','genki_sunshine','listener','在外人面前维持着清冷淡定、回到家却生怕你误会而笨拙解释半小时的反差最让你心软'));
+  q('关于恋爱里的“黏人程度”与“个人空间”，你的真实态度是？', '占有欲与个人空间',
+    o('很吃深情专一甚至带点占有欲，“眼里只有你”最让我有安全感',
+      '1 0 0 1 -1 0 -1 2 1 1', 'devoted protective heavy_fate', 'independent low_drama', 'listener',
+      '在亲密关系里很吃深情专一与坚定偏爱，被对方视作唯一会让你格外安心'),
+    o('每天有温暖陪伴，但也各自保留正常的朋友圈与休闲时间',
+      '2 0 1 -1 0 2 0 0 -1 0', 'slice_of_life low_drama homemaker', 'heavy_fate mysterious', 'hearth',
+      '追求亲密有间、既有日常温暖陪伴又各自保留舒适社交圈的平衡关系'),
+    o('非常看重个人独处空间，受不了时刻查岗或过度黏腻的捆绑',
+      '-1 -2 1 0 2 0 -1 -2 1 -1', 'independent introvert cool_beauty', 'devoted protective', 'rational',
+      '非常珍视独立独处的精神空间，只有不被黏腻捆绑才能自在呼吸'),
+    o('平时各自专注学业或目标，见面约会时再高质量地全情投入',
+      '0 0 1 1 2 -1 0 0 0 2', 'independent passionate creative_partner', 'homemaker shy', 'creator',
+      '喜欢平时各自专注热爱与目标、重逢约会时再全情投入的成熟相处模式'));
 
-  q('交往一周年，信箱里躺着一个小包裹。你最想拆出什么？', '一周年信箱里的礼物',
-    o('一册双人画集，里面全是我以为对方没注意的小事。','2 -1 -1 0 0 1 0 2','creative_partner quiet_support','adventurous','creator','纪念日最打动你的不是昂贵礼盒，而是一本把你以为没人留意的小习惯都悄悄画下来的双人手账'),
-    o('一张没有目的地的车票，背面写着「敢不敢跟我走？」','0 2 1 2 0 -2 1 0 1','adventurous mysterious','homemaker low_drama','wanderer','一周年拆开一张写着「敢不敢跟我走」的无目的地车票时，会毫不犹豫地收拾行囊奔赴下一场未知'),
-    o('一把备用钥匙，和一份认真算过的两人生活预算。','0 0 1 1 2 2 -1','intellectual homemaker','adventurous','hearth','一把沉甸甸的备用钥匙配上一份认真规划好未来的双人生活清单，是你眼里最踏实浪漫的情书'),
-    o('去年弄丢的挂件，附言「顺路找到的，别多想」。','-1 0 -2 0 0 0 0 2','tsundere devoted','straightforward','listener','拆出去年遗失的小挂件和那句欲盖弥彰的「顺路找到的，别多想」时，会读懂那份藏了一整年的深情'));
+  q('两个人私下独处时，哪种亲密互动最让你心动？', '私下心动的亲密瞬间',
+    o('平时一贯骄傲或清冷的人，罕见地放软语气靠在你肩上撒娇',
+      '-1 -1 -2 1 1 0 0 2 1 0', 'gap_charm tsundere cool_beauty', 'genki_sunshine straightforward', 'listener',
+      '私下独处时，最受不了平日骄傲或清冷的人罕见放软声音靠过来撒娇'),
+    o('带着狡黠笑意凑到耳边逗你，故意看你心跳加速的反应',
+      '0 1 0 1 1 1 2 1 0 0', 'playful gap_charm', 'shy', 'wanderer',
+      '独处时最容易被对方带着笑意凑近耳边的小恶魔式调侃撩乱心跳'),
+    o('细致入微的温柔宠溺，比如替你吹干头发、煮热宵夜、轻声哄你',
+      '2 -1 1 0 0 2 -1 2 -1 0', 'gentle_healer homemaker devoted', 'tsundere deadpan_tease', 'hearth',
+      '在私下相处里最贪恋替你吹头发、煮热宵夜那种无微不至的温柔照顾'),
+    o('没有肉麻情话，一边嫌弃你乱丢东西一边顺手帮你收拾妥当',
+      '1 -1 0 0 1 2 2 1 0 0', 'deadpan_tease quiet_support slice_of_life', 'genki_sunshine', 'rational',
+      '比起肉麻情话，更心动于对方一边顺口吐槽你一边替你把琐事收拾妥当的习惯'));
 
-  q('毕业季的天台上，晚风吹得有点凉。你想让这段感情保持怎样的温度？', '毕业季天台的晚风',
-    o('像晒过的棉被，安稳到在一起发呆也很幸福。','2 -1 0 -1 0 2 -1 0 -1 -1','low_drama slice_of_life','heavy_fate battle_partner','hearth','希望往后的感情像晒过太阳的蓬松棉被一样，不用惊心动魄，哪怕只是并肩发呆也满是暖意'),
-    o('像棋逢对手，每次交锋都能看到对方藏着的新招。','-1 0 0 1 2 0 2 0 1','intellectual playful','gentle_healer','rational','向往棋逢对手的恋爱张力，无论过去多久，每次交谈交锋依然能被彼此的新想法惊艳'),
-    o('像并排燃烧的火焰，互相追赶着去更大的舞台。','0 2 1 1 0 -1 0 1 0 2','battle_partner passionate','low_drama introvert','creator','渴望像两簇并排燃烧的火焰一样，在追逐各自舞台的路上彼此照亮、永不掉队'),
-    o('像冬夜慢慢亮起的星星，几年后还在读懂彼此。','0 -2 -1 0 0 0 -1 1 2','slow_burn introvert','genki_sunshine straightforward','listener','偏爱像冬夜星辰那样慢热绵长的感情，不急着一下子看尽全部，留着往后许多年慢慢读懂彼此'));
+  q('下面哪种恋爱雷区是你最受不了、最想避开的？', '核心防雷排斥项',
+    o('最怕有话不说非让我猜、动不动冷战或口是心非的拧巴拉扯',
+      '1 1 2 0 0 1 0 0 -2 0', 'straightforward low_drama', 'tsundere mysterious', 'spark',
+      '在感情里最反感口是心非的拧巴猜忌，只想要清清楚楚的坦诚沟通'),
+    o('最怕关系过于沉重压抑、充满戏剧化苦情或让人窒息的紧绷感',
+      '1 0 1 0 0 2 1 -1 -1 0', 'slice_of_life low_drama', 'heavy_fate', 'hearth',
+      '最想避开沉重压抑的苦情拉扯，只希望两个人待在一起轻松舒心'),
+    o('最怕日子太过平淡温吞、毫无波澜和火花，像搭伙过日子的白开水',
+      '-1 2 0 1 0 -2 2 1 1 2', 'passionate playful gap_charm', 'low_drama slice_of_life', 'wanderer',
+      '不甘心把恋爱谈成毫无波澜的白开水，渴望持续的心动火花与生命力'),
+    o('最怕对方过度自来熟、太吵闹，完全不给我留安静独处的时间',
+      '-1 -2 0 0 1 0 -1 0 1 -1', 'introvert independent cool_beauty', 'genki_sunshine playful', 'rational',
+      '最怕过度喧闹与边界感缺失，需要能读懂沉默与独处空间的伴侣'));
 
-  q('忽然被召唤到异世界，公会允许你选一位同行者。你会把后背交给谁？', '异世界同行契约',
-    o('永远走在最前面，连路边小村也要救下的勇者。','2 2 1 2 0 -2 0 1 0 2','leader protective battle_partner','introvert','spark','若踏入未知的异世界旅途，最想把后背交给那个永远走在最前方、连无名小村也温柔守护的勇者'),
-    o('喜欢绕路收集无用魔法，读得懂千年前碑文的学者。','0 -2 0 0 2 -2 -1 0 2','intellectual introvert independent','genki_sunshine','wanderer','在漫长的奇幻旅途中，最想和那个喜欢绕路收集无用小魔法、能读懂千年碑文的安静旅伴同行'),
-    o('替我包好伤口，还记得在营火旁煮汤的治疗师。','2 -1 0 -1 0 1 -1 2','gentle_healer protective homemaker','tsundere','hearth','比起锋芒毕露的战力，那个替你包扎好伤口、在深夜营火旁守着一锅热汤的人才是你想回到的归处'),
-    o('看起来吊儿郎当，危急时刻却能独自逆转局面的王牌。','-1 1 1 2 1 -1 2 0 1','playful gap_charm battle_partner','shy','wanderer','最着迷于平时吊儿郎当爱开玩笑、可在绝境降临时能笑着站在你身前逆转一切的可靠王牌'));
+  // ==================== 第五章：世界观舞台与理想关系 (Q21 - Q25) ====================
+  q('如果能选一个动漫世界和伴侣共同生活，你最向往哪种舞台？', '偏爱的二次元世界观',
+    o('温馨真实的现代校园或都市日常，在四季烟火与放学路上慢慢相爱',
+      '1 0 0 0 0 2 1 1 -1 0', 'slice_of_life low_drama', 'heavy_fate battle_partner', 'hearth',
+      '最向往在真实的现代校园或都市日常里，和喜欢的人走过平淡温暖的四季'),
+    o('剑与魔法的奇幻异世界，在漫长旅途、自由冒险与营火晚风中同行',
+      '1 0 0 0 1 -2 0 1 2 1', 'adventurous mysterious heavy_fate', 'homemaker low_drama', 'wanderer',
+      '向往剑与魔法的奇幻旅途，在广阔未知的世界里与伴侣并肩看遍风景'),
+    o('热血高燃的战斗或超凡世界，作为彼此最信赖的搭档并肩作战',
+      '-1 2 1 2 1 -2 0 2 1 2', 'battle_partner protective leader', 'low_drama shy', 'spark',
+      '偏爱高燃热血的世界舞台，渴望做彼此最能托付后背的战斗搭档'),
+    o('围绕音乐、绘画、演出或创作展开的舞台，一起追逐闪闪发光的梦想',
+      '1 1 0 0 1 0 0 1 0 2', 'creative_partner passionate', 'low_drama', 'creator',
+      '渴望在围绕音乐、绘画或作品创作展开的舞台上与伴侣一起追梦发光'));
 
-  q('时间在同一天循环，只有你们记得昨天。第十次清晨，你希望对方在做什么？', '第十次时间循环的清晨',
-    o('写满一面墙的公式，终于找到了循环的破绽。','-1 -1 0 1 2 0 -1 0 1 2','intellectual passionate','low_drama','rational','就算困在不断重复的时间循环里，也相信那个写满一墙推演公式的冷静头脑终会陪你找到破局出口'),
-    o('守在我的门口，哪怕重复一百次也要阻止那场意外。','0 -1 0 1 0 -2 -1 2 2','heavy_fate devoted protective','low_drama independent','listener','会被那个哪怕在轮回里重复千百遍、清晨推门依然执着守在门外只为护你周全的人彻底击溃防线'),
-    o('端来早餐，说今天先好好休息，明天再想办法。','2 -1 0 -1 0 2 0 0 -1','gentle_healer low_drama','heavy_fate','hearth','即使世界停在同一天，也贪恋对方端来温热早餐、柔声说「今天先歇一歇，明天再想办法」的松弛守护'),
-    o('拎着两把吉他，邀我去车站办一场不会留痕的演唱会。','0 2 1 0 0 -1 2 0 0 1','creative_partner adventurous','cool_beauty','creator','既然明天不会留下痕迹，最想和拎着吉他的TA冲去车站广场，办一场只属于你们两个人的盛大演出'));
+  q('在对待理想与人生态度上，哪种伴侣最让你打心底欣赏？', '人生态度与追求',
+    o('有无比热爱的目标，哪怕跌倒无数次也拼尽全力去发光的追梦人',
+      '0 2 1 1 0 -1 0 1 -1 2', 'passionate creative_partner', 'low_drama', 'creator',
+      '打心底欣赏对热爱之事拼尽全力、眼里永远燃着一束光的追梦者'),
+    o('不执着于宏大野心，懂得珍惜眼前三餐四季、把小日子过出幸福感的人',
+      '2 -1 0 0 0 2 0 1 -1 -1', 'homemaker slice_of_life gentle_healer', 'heavy_fate leader', 'hearth',
+      '觉得比起宏大野心，能把眼前三餐四季的平凡小日子过出幸福感才最难得'),
+    o('活得通透从容，不内卷也不焦虑，按自己的步调慢慢探索世界的人',
+      '0 -1 0 0 2 -1 1 -1 2 -1', 'independent slow_burn mysterious', 'passionate leader', 'wanderer',
+      '欣赏不被外界节奏裹挟、按自己的步调从容看世界的通透灵魂'),
+    o('肩负着责任与原则，在风浪面前始终稳重可靠、守护身边人的人',
+      '1 0 1 2 2 0 -1 2 0 1', 'leader protective battle_partner', 'playful shy', 'rational',
+      '敬佩在风浪面前始终坚守原则、能稳稳扛起责任守护身边人的担当'));
 
-  q('战斗结束，王都送来封赏。哪一种选择会让你觉得「果然是我喜欢的人」？', '庆功夜后的抉择',
-    o('谢绝头衔，独自踏上追寻身世的远路。','-1 -1 0 1 0 -2 -1 -1 2','mysterious independent cool_beauty','homemaker','wanderer','喧嚣落幕之后，那个淡然谢绝封赏与虚名、转身走向远方追寻本心的孤高身影最让你心折'),
-    o('接下重建城市的责任，熬夜规划每个人的归处。','1 0 1 2 2 1 0 1 0 2','leader protective','introvert','rational','敬佩在胜利后依然挑起沉甸甸的责任、挑灯夜战替所有人妥善规划归处的担当'),
-    o('用全部奖金开间小店，让漂泊的伙伴随时有地方落脚。','2 0 0 0 0 2 0 1','homemaker slice_of_life','heavy_fate','hearth','历经风雨后把全部赏金换成一间亮着暖灯的小店、让漂泊伙伴随时有处落脚的选择最合你的心意'),
-    o('嘴上嫌奖章太土，背地里却把我的那枚擦得锃亮。','-1 0 -2 0 0 0 1 1','tsundere gap_charm','straightforward','listener','嘴上嫌弃纪念勋章俗气、背地里却偷偷把属于你的那一枚擦得一尘不染的小心思最让你觉得可爱'));
+  q('假如你们一起卷入一场棘手的危机，你最依赖哪种风格的搭档？', '危机时刻的搭档定位',
+    o('头脑极其冷静敏锐，能迅速推理出破绽、制定最优解的智囊',
+      '-2 -1 1 2 2 0 0 0 1 0', 'intellectual cool_beauty leader', 'shy gentle_healer', 'rational',
+      '身处危机时最信赖头脑极其冷静、能一眼看穿破绽拿出最优解的智识搭档'),
+    o('实力强悍果断，直接冲在最前面用行动替你撕开突破口的王牌',
+      '-1 2 2 2 0 -2 1 1 0 2', 'battle_partner protective leader', 'introvert shy homemaker', 'spark',
+      '危急关头最依赖实力强悍、能果断冲在最前方打破僵局的行动派王牌'),
+    o('温柔坚定地稳住大后方，照顾好伤员与情绪，做你最安心的归处',
+      '2 -1 0 -1 0 2 -1 2 -1 0', 'gentle_healer homemaker protective', 'cool_beauty', 'hearth',
+      '在风浪之中，那个温柔稳住后方、永远替你留着安心归处的人最让你离不开'),
+    o('心态平稳不慌乱，一边冷静吐槽局势一边不离不弃陪你撑到底的同伴',
+      '1 -1 0 0 1 1 2 1 0 0', 'quiet_support deadpan_tease slow_burn', 'genki_sunshine', 'listener',
+      '最珍惜危机里也不慌不乱、一边淡定吐槽一边不离不弃陪你走到最后的同伴'));
 
-  q('通往现实的门只剩一分钟就要关上。临别前，哪句话会让你一直记得？', '倒计时一分钟的门扉',
-    o('「下次见面，我一定能比今天更坦率一点。」','0 -1 -2 -1 0 0 0 1','shy slow_burn','straightforward leader','listener','在临别倒计时的风里，那句红着眼眶许下的「下次见面我一定会更坦率一点」，足够让你记挂很久很久'),
-    o('「我会找到你。换多少次世界，答案都一样。」','1 1 2 1 0 -1 0 2 1 2','heavy_fate devoted','low_drama independent','wanderer','灵魂深处依然向往那句「无论换多少个世界，我都会重新找到你」的唯一笃定'),
-    o('「记得按时吃饭。还有，你的围巾戴反了。」','1 -1 0 0 0 2 2','deadpan_tease quiet_support','heavy_fate','hearth','哪怕只剩最后一分钟道别，比起催泪誓言，一句强忍不舍的「记得按时吃饭，还有围巾戴反了」更让你破防'),
-    o('「别等我，去看你想看的世界。回来交换故事吧。」','0 1 1 0 0 -1 0 -2 0 1','independent adventurous','devoted','rational','最潇洒动人的告别不是彼此束缚，而是笑着约定「各自去看想看的世界，重逢时再交换故事」'));
+  q('如果用一句话概括你最向往的动漫伴侣关系，最贴近哪一种？', '理想伴侣关系模板',
+    o('「平淡日常里的最佳损友兼合伙人，待在一起怎么都自在舒服」',
+      '1 -1 1 0 1 2 2 0 -1 0', 'slice_of_life deadpan_tease quiet_support low_drama', 'heavy_fate', 'hearth',
+      '心目中最理想的关系，就是平淡日常里既能互怼又能并肩的最佳搭档'),
+    o('「温柔治愈的避风港，不管在外面多累，见到 TA 心就瞬间静下来」',
+      '2 -1 1 -1 0 2 -1 2 -1 0', 'gentle_healer homemaker devoted', 'tsundere cool_beauty', 'listener',
+      '把伴侣视作最温柔的避风港，无论在外面多疲惫只要见到对方就能安心'),
+    o('「棋逢对手又口嫌体直的欢喜冤家，每天都充满较劲与心动张力」',
+      '-1 1 -2 1 2 0 2 1 0 1', 'tsundere intellectual playful gap_charm', 'low_drama gentle_healer', 'rational',
+      '最着迷于棋逢对手又口嫌体直、每次交锋都充满火花与心动张力的欢喜冤家'),
+    o('「跨越漫长岁月或生死风浪，灵魂深处认定彼此唯一的宿命羁绊」',
+      '0 -1 0 1 0 -2 -1 2 2 2', 'heavy_fate devoted battle_partner mysterious', 'low_drama slice_of_life', 'wanderer',
+      '向往跨越漫长岁月与生死风浪、在灵魂深处彼此唯一认定的宿命羁绊'));
 
-  q('片尾曲响起，镜头又回到开满樱花的坡道。十年后的你们，在做什么？', '十年后的樱花坡道',
-    o('拎着刚买的菜，并肩商量今晚要不要多做一道甜点。','2 -1 0 0 0 2 0 1 -1','slice_of_life homemaker low_drama','heavy_fate adventurous','hearth','当十年后的樱花再次落满坡道，你最想要的结局不过是拎着刚买的菜，并肩商量今晚多做一道甜点'),
-    o('跑向首映礼，海报上终于并排写下了我们的名字。','1 2 1 0 0 0 0 1 0 2','creative_partner passionate','low_drama','creator','十年后最浪漫的画面，是并肩奔向首映礼现场，抬头看见海报上终于并排印着你们两个人的名字'),
-    o('在漫长的旅途中重逢，沉默片刻，像昨天才分别。','0 -2 -1 0 0 -2 -1 1 2','heavy_fate slow_burn','genki_sunshine','wanderer','相信真正深刻的羁绊经得起漫长岁月，哪怕十年后在坡道重逢，沉默相视也像昨天刚刚道别'),
-    o('为了谁先到坡顶打赌，跑到一半又笑着拉起对方。','1 2 1 1 0 0 2','playful genki_sunshine','cool_beauty introvert','spark','哪怕过了十年，也想在樱花坡道上像少年时那样打赌谁先跑到坡顶、跑到一半又笑着回头拉住彼此的手'));
+  q('最后一道题：如果只能锁定伴侣身上的一个核心特质，你最看重什么？', '最看重的核心特质',
+    o('温柔体贴、善解人意，能把生活与情绪都照顾得暖洋洋的',
+      '2 0 1 -1 0 2 -1 1 -1 0', 'gentle_healer homemaker quiet_support', 'cool_beauty tsundere', 'hearth',
+      '归根结底最看重伴侣身上的温柔善解人意与把日常过得温暖妥帖的能力'),
+    o('鲜活有趣——无论元气明朗还是冷面幽默，和 TA 在一起绝不无聊',
+      '1 2 1 0 0 1 2 -1 -1 1', 'genki_sunshine playful deadpan_tease', 'cool_beauty heavy_fate', 'spark',
+      '归根结底最看重伴侣鲜活有趣的灵魂，和TA待在一起永远不会觉得沉闷无聊'),
+    o('聪明独立、有主见有热爱，能作为对等的灵魂并肩成长',
+      '-1 0 1 2 2 -1 0 0 1 2', 'intellectual independent creative_partner leader', 'shy', 'creator',
+      '归根结底最看重伴侣清醒独立的头脑与热爱，渴望并肩成长的对等灵魂'),
+    o('极致的专一与偏爱——哪怕外冷内热或嘴硬，也把全部真心只留给你',
+      '-1 -1 -2 1 0 0 0 2 2 1', 'devoted tsundere gap_charm heavy_fate', 'low_drama', 'listener',
+      '归根结底最看重那份哪怕外冷内热或嘴硬心软、却只把全部偏爱留给你的专一深情'));
 
   return {questions, chapters, dimensions, labels, tags, selfTypes};
 })();
