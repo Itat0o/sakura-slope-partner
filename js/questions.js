@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 const Quiz = (() => {
   const chapters = [
     '气质偏好与性格底色',
@@ -91,7 +91,7 @@ const Quiz = (() => {
       '0 -2 -2 -2 0 1 -1 1 0 1', 'shy introvert gap_charm', 'leader genki_sunshine', 'listener',
       '会格外怜惜在生人面前怕生紧张、唯独对你敞开心扉的慢热性格'),
     o('不喜欢热闹应酬，更享受安安静静独处或只有两个人的空间',
-      '-1 -2 0 0 1 0 -1 -1 1 -1', 'introvert independent slow_burn', 'genki_sunshine', 'rational',
+      '0 -2 0 0 1 0 0 0 0 0', 'introvert independent slow_burn', 'genki_sunshine', 'rational',
       '同样不喜欢嘈杂应酬，偏爱安静不被打扰的二人独处空间'),
     o('在外成熟可靠、做事滴水不漏，私下却有意想不到的反差一面',
       '0 0 -1 2 2 1 0 1 2 0', 'leader gap_charm intellectual', 'shy', 'hearth',
@@ -105,7 +105,7 @@ const Quiz = (() => {
       '2 -1 -1 -2 -1 2 -1 1 -1 0', 'shy gentle_healer', 'leader cool_beauty', 'hearth',
       '面对温和软萌的人反而会激发你的照顾欲与保护欲'),
     o('势均力敌、谁也不依附谁，能理性探讨也能互相较劲成长',
-      '-1 0 1 1 2 -1 1 0 0 2', 'intellectual independent battle_partner', 'shy homemaker', 'rational',
+      '0 0 1 0 2 0 1 0 0 2', 'intellectual independent battle_partner', '', 'rational',
       '追求势均力敌、精神独立且能彼此较劲成长的对等关系'),
     o('不讲究谁主导谁，顺其自然、平平淡淡商量着来就好',
       '1 -1 0 0 1 2 0 1 -1 0', 'low_drama slice_of_life quiet_support', 'leader heavy_fate', 'hearth',
@@ -134,7 +134,7 @@ const Quiz = (() => {
       '1 2 1 0 0 0 2 0 -1 1', 'genki_sunshine playful slice_of_life', 'introvert', 'spark',
       '放假喜欢出门约会探店，和伴侣把周末过得鲜活热闹'),
     o('待在同一间屋子里各做各的事，互不打扰但随时能搭句话',
-      '-1 -2 0 0 1 1 -1 0 0 0', 'introvert independent quiet_support', 'genki_sunshine', 'rational',
+      '0 -1 0 0 1 1 0 0 0 0', 'introvert independent quiet_support', '', 'rational',
       '觉得待在同一空间各忙各的事、安静不黏腻才是最舒服的周末状态'),
     o('临时买张车票去周边城市或郊外走走，享受未知的小旅行',
       '0 1 1 1 0 -2 1 0 1 1', 'adventurous independent', 'homemaker low_drama', 'wanderer',
@@ -145,7 +145,7 @@ const Quiz = (() => {
       '2 0 0 0 0 2 -1 1 -1 0', 'homemaker gentle_healer protective', 'adventurous', 'hearth',
       '很眷恋伴侣擅长料理与家务、把三餐起居都打理得热气腾腾的踏实感'),
     o('生活上有点天然呆或小迷糊，偶尔需要你帮忙搭把手',
-      '1 -1 -1 -2 -2 0 0 1 0 1', 'shy creative_partner gap_charm', 'leader intellectual', 'listener',
+      '1 0 -1 -1 0 -1 0 0 0 0', 'gap_charm', '', 'listener',
       '觉得伴侣在生活里带点天然呆或小迷糊、需要你搭把手反而格外可爱'),
     o('做事井井有条，擅长查攻略、管预算，把生活安排得明明白白',
       '-1 0 1 2 2 1 -1 0 0 0', 'intellectual leader homemaker', 'playful', 'rational',
@@ -173,7 +173,7 @@ const Quiz = (() => {
       '1 -1 1 0 1 2 -1 1 -1 0', 'quiet_support homemaker low_drama', 'playful', 'hearth',
       '比起花哨排场，更会被对方默默观察你日常所需、送出实用礼物的细心打动'),
     o('花了很多时间亲手做的点心、围巾或手写卡片，笨拙却满是诚意',
-      '2 -1 -1 -1 -1 2 -1 2 0 1', 'gentle_healer devoted shy', 'cool_beauty independent', 'listener',
+      '2 -1 -1 0 0 1 0 2 0 1', 'gentle_healer devoted', '', 'listener',
       '最珍惜对方花心思亲手制作的礼物与字句里藏不住的笨拙真心'),
     o('嘴上说着“顺手买的别多想”，其实买下了你念叨很久的东西',
       '-1 0 -2 1 0 0 1 2 0 0', 'tsundere gap_charm devoted', 'straightforward', 'listener',
@@ -184,16 +184,16 @@ const Quiz = (() => {
 
   q('如果有一段时间两个人都忙得不可开交，你觉得最舒服的联系频率是？', '忙碌期相处节奏',
     o('每天睡前留十几分钟通个话或发消息互道晚安，心里才踏实',
-      '2 0 2 0 0 2 0 1 -1 0', 'straightforward slice_of_life devoted', 'independent cool_beauty', 'hearth',
+      '1 0 2 0 0 1 0 1 0 0', 'straightforward slice_of_life', '', 'hearth',
       '再忙也希望每天睡前留出几分钟互道晚安、稳稳确认彼此的陪伴'),
     o('各自专心忙手头的事，几天不联系也完全信任、不用刻意找话题',
-      '-1 -2 0 0 1 0 -1 -1 1 0', 'independent low_drama cool_beauty', 'genki_sunshine', 'rational',
+      '0 -1 0 0 1 0 0 1 0 0', 'independent low_drama', '', 'rational',
       '忙碌时偏爱互不打扰、哪怕隔几天不联系也无需患得患失的独立信任'),
     o('线上不怎么多聊，但会默默替你带饭、留灯或算好时间去接你',
       '1 -1 -1 1 0 1 -1 2 0 0', 'quiet_support protective homemaker', 'playful', 'listener',
       '在忙碌疲惫的日子里，最感动于不多废话却默默替你留饭或接你回家的行动'),
     o('忙里偷闲随时甩来搞笑吐槽或表情包，几句话就能帮彼此回血',
-      '0 2 1 0 0 1 2 -1 -1 0', 'playful deadpan_tease genki_sunshine', 'heavy_fate introvert', 'spark',
+      '0 2 1 0 0 1 2 1 -1 0', 'playful deadpan_tease genki_sunshine', '', 'spark',
       '喜欢在高压忙碌间隙随时互甩几句搞笑吐槽、瞬间帮彼此回血的轻松感'));
 
   // ==================== 第三章：情绪支持与摩擦处理 (Q11 - Q15) ====================
@@ -202,7 +202,7 @@ const Quiz = (() => {
       '2 -1 0 -1 -1 1 -1 2 -1 0', 'gentle_healer devoted quiet_support', 'cool_beauty deadpan_tease', 'listener',
       '情绪跌入谷底时，最需要一个不讲大道理的温柔拥抱和无条件倾听'),
     o('冷静帮你梳理问题卡在哪里，一起想出切实可行的破局办法',
-      '-1 0 1 2 2 0 -1 0 0 1', 'intellectual leader cool_beauty', 'shy gentle_healer', 'rational',
+      '0 0 1 1 2 0 -1 0 0 1', 'intellectual leader', '', 'rational',
       '受挫时比起感性哄劝，更信赖对方冷静帮你拆解难题、找到破局思路'),
     o('拉你出门吃顿大餐或吹吹风，用满满的元气把你的阴霾冲散',
       '1 2 2 1 -1 -1 1 0 -1 2', 'genki_sunshine passionate straightforward', 'introvert cool_beauty', 'spark',
@@ -216,13 +216,13 @@ const Quiz = (() => {
       '1 1 2 1 0 1 -1 1 -1 0', 'straightforward low_drama', 'tsundere mysterious', 'spark',
       '遇到分歧绝不想冷战过夜，最看重当天就把心结摊开讲明白的坦诚'),
     o('先各自冷静半天平复情绪，再心平气和地按逻辑商量对策',
-      '-1 -1 1 1 2 0 -1 -1 0 0', 'intellectual independent cool_beauty', 'genki_sunshine', 'rational',
+      '1 -1 1 0 2 0 -1 1 0 0', 'intellectual independent', '', 'rational',
       '产生矛盾时习惯先给彼此留出冷静期，等情绪平复后再理性沟通边界'),
     o('对方先嘴硬撑一会儿，没过多久又别别扭扭找借口凑过来递台阶',
       '-1 0 -2 0 0 1 0 1 0 0', 'tsundere shy gap_charm', 'straightforward cool_beauty', 'listener',
       '看到对方明明嘴硬、却又很快别别扭扭主动凑过来递台阶的样子就会立刻消气'),
     o('用一句恰到好处的玩笑或美食给彼此台阶下，轻松翻篇不较真',
-      '1 1 0 0 0 1 2 -1 0 0', 'playful deadpan_tease slice_of_life', 'heavy_fate', 'hearth',
+      '1 1 0 0 0 1 2 1 0 0', 'playful deadpan_tease slice_of_life', 'heavy_fate', 'hearth',
       '喜欢用一句幽默玩笑或一顿好吃的给彼此顺势递台阶，不抓着小摩擦死磕'));
 
   q('反过来，当伴侣自己遇到压力或难关时，哪种反应最让你心疼又心动？', '伴侣面对压力的状态',
@@ -244,13 +244,13 @@ const Quiz = (() => {
       '0 1 2 2 -1 -1 0 2 0 2', 'protective leader battle_partner', 'shy introvert', 'spark',
       '受委屈时最心动于对方第一时间站到你身前霸气护短的坚定背影'),
     o('不动声色抓出对方的逻辑漏洞与证据，一句话帮你有理有据反击',
-      '-2 -1 1 1 2 0 1 0 1 0', 'intellectual cool_beauty deadpan_tease', 'genki_sunshine gentle_healer', 'rational',
+      '0 -1 1 1 2 0 1 0 1 0', 'intellectual cool_beauty deadpan_tease', '', 'rational',
       '欣赏不动声色抓住关键证据、用精准犀利的逻辑替你漂亮反击的头脑'),
     o('不急着在人前争吵，私下第一时间握住你的手安抚好你的心情',
       '2 -1 -1 -1 0 2 -1 1 -1 0', 'gentle_healer quiet_support homemaker', 'leader battle_partner', 'listener',
       '比起当众替你吵架，更贪恋私下第一时间握紧你的手、温柔安抚你情绪的体贴'),
     o('相信你有能力自己解决，同时做好准备随时配合你的下一步行动',
-      '0 0 0 0 1 -1 0 1 1 1', 'independent battle_partner', 'protective shy', 'rational',
+      '0 0 0 0 1 0 0 1 0 1', 'independent battle_partner', '', 'rational',
       '喜欢那种「相信你能独当一面，但只要需要随时并肩出手」的默契尊重'));
 
   q('从整体感情氛围来看，你内心最偏爱哪种温度的恋爱？', '感情浓度偏好',
@@ -293,7 +293,7 @@ const Quiz = (() => {
       '1 -1 0 0 0 2 1 1 -1 -1', 'slice_of_life quiet_support deadpan_tease', 'heavy_fate', 'hearth',
       '比起高调秀恩爱，更喜欢不声不响替你挑走忌口食物的自然默契'),
     o('在外保持克制得体的分寸感，把温柔只留给两个人的私密时刻',
-      '-2 -1 0 1 2 0 -1 1 2 0', 'cool_beauty independent mysterious', 'genki_sunshine', 'rational',
+      '0 -1 0 1 1 0 -1 1 1 0', 'cool_beauty independent mysterious', 'genki_sunshine', 'rational',
       '欣赏在公共场合保持得体分寸、把深情只留给二人私密时刻的克制感'));
 
   q('关于恋爱里的“黏人程度”与“个人空间”，你的真实态度是？', '占有欲与个人空间',
@@ -304,10 +304,10 @@ const Quiz = (() => {
       '2 0 1 -1 0 2 0 0 -1 0', 'slice_of_life low_drama homemaker', 'heavy_fate mysterious', 'hearth',
       '追求亲密有间、既有日常温暖陪伴又各自保留舒适社交圈的平衡关系'),
     o('非常看重个人独处空间，受不了时刻查岗或过度黏腻的捆绑',
-      '-1 -2 1 0 2 0 -1 -2 1 -1', 'independent introvert cool_beauty', 'devoted protective', 'rational',
+      '0 -1 1 0 0 0 0 0 0 0', 'independent introvert', '', 'rational',
       '非常珍视独立独处的精神空间，只有不被黏腻捆绑才能自在呼吸'),
     o('平时各自专注学业或目标，见面约会时再高质量地全情投入',
-      '0 0 1 1 2 -1 0 0 0 2', 'independent passionate creative_partner', 'homemaker shy', 'creator',
+      '0 0 1 0 1 0 0 0 0 2', 'independent passionate creative_partner', '', 'creator',
       '喜欢平时各自专注热爱与目标、重逢约会时再全情投入的成熟相处模式'));
 
   q('两个人私下独处时，哪种亲密互动最让你心动？', '私下心动的亲密瞬间',
@@ -329,13 +329,13 @@ const Quiz = (() => {
       '1 1 2 0 0 1 0 0 -2 0', 'straightforward low_drama', 'tsundere mysterious', 'spark',
       '在感情里最反感口是心非的拧巴猜忌，只想要清清楚楚的坦诚沟通'),
     o('最怕关系过于沉重压抑、充满戏剧化苦情或让人窒息的紧绷感',
-      '1 0 1 0 0 2 1 -1 -1 0', 'slice_of_life low_drama', 'heavy_fate', 'hearth',
+      '1 0 1 0 0 2 1 0 -1 0', 'slice_of_life low_drama', 'heavy_fate', 'hearth',
       '最想避开沉重压抑的苦情拉扯，只希望两个人待在一起轻松舒心'),
     o('最怕日子太过平淡温吞、毫无波澜和火花，像搭伙过日子的白开水',
       '-1 2 0 1 0 -2 2 1 1 2', 'passionate playful gap_charm', 'low_drama slice_of_life', 'wanderer',
       '不甘心把恋爱谈成毫无波澜的白开水，渴望持续的心动火花与生命力'),
     o('最怕对方过度自来熟、太吵闹，完全不给我留安静独处的时间',
-      '-1 -2 0 0 1 0 -1 0 1 -1', 'introvert independent cool_beauty', 'genki_sunshine playful', 'rational',
+      '0 -2 0 0 1 0 0 0 0 0', 'introvert independent', '', 'rational',
       '最怕过度喧闹与边界感缺失，需要能读懂沉默与独处空间的伴侣'));
 
   // ==================== 第五章：世界观舞台与理想关系 (Q21 - Q25) ====================
@@ -361,7 +361,7 @@ const Quiz = (() => {
       '2 -1 0 0 0 2 0 1 -1 -1', 'homemaker slice_of_life gentle_healer', 'heavy_fate leader', 'hearth',
       '觉得比起宏大野心，能把眼前三餐四季的平凡小日子过出幸福感才最难得'),
     o('活得通透从容，不内卷也不焦虑，按自己的步调慢慢探索世界的人',
-      '0 -1 0 0 2 -1 1 -1 2 -1', 'independent slow_burn mysterious', 'passionate leader', 'wanderer',
+      '0 -1 0 0 2 -1 1 0 2 -1', 'independent slow_burn mysterious', 'passionate leader', 'wanderer',
       '欣赏不被外界节奏裹挟、按自己的步调从容看世界的通透灵魂'),
     o('肩负着责任与原则，在风浪面前始终稳重可靠、守护身边人的人',
       '1 0 1 2 2 0 -1 2 0 1', 'leader protective battle_partner', 'playful shy', 'rational',
@@ -400,7 +400,7 @@ const Quiz = (() => {
       '2 0 1 -1 0 2 -1 1 -1 0', 'gentle_healer homemaker quiet_support', 'cool_beauty tsundere', 'hearth',
       '归根结底最看重伴侣身上的温柔善解人意与把日常过得温暖妥帖的能力'),
     o('鲜活有趣——无论元气明朗还是冷面幽默，和 TA 在一起绝不无聊',
-      '1 2 1 0 0 1 2 -1 -1 1', 'genki_sunshine playful deadpan_tease', 'cool_beauty heavy_fate', 'spark',
+      '1 2 1 0 0 1 2 0 -1 1', 'genki_sunshine playful deadpan_tease', 'cool_beauty heavy_fate', 'spark',
       '归根结底最看重伴侣鲜活有趣的灵魂，和TA待在一起永远不会觉得沉闷无聊'),
     o('聪明独立、有主见有热爱，能作为对等的灵魂并肩成长',
       '-1 0 1 2 2 -1 0 0 1 2', 'intellectual independent creative_partner leader', 'shy', 'creator',

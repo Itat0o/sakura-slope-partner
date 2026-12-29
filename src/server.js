@@ -4,15 +4,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {pipeline,Readable} = require('node:stream');
 const {createGzip} = require('node:zlib');
-const roster = require('./public/data/characters.json');
-const {questions} = require('./public/js/questions');
-const root = path.join(__dirname,'public');
+const roster = require('../data/characters.json');
+const {questions} = require('../js/questions');
+const root = path.resolve(__dirname,'..');
 const mime = {
   '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.json':'application/json',
   '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.webp':'image/webp',
   '.svg':'image/svg+xml', '.ico':'image/x-icon'
 };
-// Keep long bios out of the initial request, without changing the Phase 1 file.
+// Retain the local profile endpoints for older clients.
 const details = new Map();
 const index = roster.map(c=>{
   const {id,summary,loveStyle,quote,sourceUrls}=c;
@@ -34,6 +34,7 @@ function serve(req,res) {
   let url;
   try { url=decodeURIComponent(req.url.split('?')[0]); } catch { return fail(400); }
   if(!url.startsWith('/') || /[\\:\0]/.test(url) || url.split('/').includes('..')) return fail(400);
+  url=url.replace(/^\/sakura-slope-partner\//,'/');
   function send(type,size,open) {
     const text=type.startsWith('text/')||type==='application/json'||type==='image/svg+xml';
     const gzip=text && size>256 && /(?:^|,)\s*gzip\s*(?:;\s*q=(?!0(?:\.0*)?\s*(?:,|$))[\d.]+)?\s*(?:,|$)/i.test(req.headers['accept-encoding']||'');
@@ -52,6 +53,7 @@ function serve(req,res) {
     const body=api.get(url);
     return send(mime['.json'],Buffer.byteLength(body),()=>Readable.from([body]));
   }
+  if(url!=='/'&&url!=='/index.html'&&!/^\/(?:assets|data|images|css|js)\//.test(url))return fail(404);
   const file=path.resolve(root,url==='/'?'index.html':'.'+url);
   const type=mime[path.extname(file).toLowerCase()];
   if(!file.startsWith(root+path.sep)||!type) return fail(404);
@@ -61,7 +63,7 @@ function serve(req,res) {
   });
 }
 const server=http.createServer(serve);
-if(require.main===module) server.listen({port:Number(process.env.PORT)||18080,host:'::',ipv6Only:false},()=>{
-  console.log('Listening on http://[::]:'+server.address().port);
+if(require.main===module) server.listen({port:Number(process.env.PORT)||18930,host:'127.0.0.1'},()=>{
+  console.log('Listening on http://127.0.0.1:'+server.address().port+'/sakura-slope-partner/');
 });
 module.exports=server;

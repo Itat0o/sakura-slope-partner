@@ -1,59 +1,74 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fff7f9">
+  <meta name="description" content="回答 25 道情境题，从 300 位动漫角色中遇见合拍的 TA，拆一封专属情书。也可以指定角色或邀请朋友做双人测试。">
+  <meta property="og:title" content="樱花坡道的邂逅 · 动漫伴侣契合度测试">
+  <meta property="og:description" content="25 道题，300 位角色。第一封信，谁会写给你？">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itat0o.github.io/sakura-slope-partner/">
+  <meta property="og:image" content="https://itat0o.github.io/sakura-slope-partner/assets/katou-megumi-hero.jpg">
+  <meta property="og:image:alt" content="樱花树下回眸的加藤惠">
+  <meta name="referrer" content="no-referrer">
   <title>樱花坡道的邂逅 · 动漫伴侣契合度测试</title>
   <link rel="icon" href="assets/sakura.svg">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=301">
   <link rel="preload" as="image" href="assets/katou-megumi-hero.jpg">
-  <script defer src="js/questions.js"></script>
-  <script defer src="js/matcher.js"></script>
-  <script defer src="js/letter.js"></script>
-  <script defer src="js/poster.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/questions.js?v=301"></script>
+  <script defer src="js/matcher.js?v=301"></script>
+  <script defer src="js/letter.js?v=301"></script>
+  <script defer src="js/qr.js?v=301"></script>
+  <script defer src="js/poster.js?v=301"></script>
+  <script defer src="js/app.js?v=301"></script>
 </head>
 <body>
   <div id="petals" aria-hidden="true"></div>
   <header>
     <button class="brand" data-action="home"><img src="assets/sakura.svg" alt="">樱花坡道</button>
+    <nav><button class="book" data-action="history" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></svg>足迹</button>
     <button class="book" data-action="codex" disabled>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
       <span id="bookLabel">全角色图鉴</span>
     </button>
+    </nav>
   </header>
-  <main id="app" tabindex="-1"><p class="center">正在翻开相遇手册…</p></main>
+  <main id="app" tabindex="-1"><p class="center">正在翻开相遇手册…</p><noscript>请在浏览器中启用 JavaScript 后再答题。</noscript></main>
   <dialog id="modal" aria-label="图鉴与纪念签文"></dialog>
+  <div id="toast" role="status"></div>
   <template id="landing">
     <section class="welcome panel">
       <div class="art">
         <img src="assets/katou-megumi-hero.jpg" alt="樱花树下回眸的加藤惠" fetchpriority="high">
         <div class="caption">
-          <div class="eyebrow">SAKURA SLOPE &nbsp; ✦ &nbsp; ENCOUNTER</div>
+          <div class="eyebrow">SAKURA SLOPE</div>
           <h1>樱花坡道的<em>邂逅</em></h1>
-          <p>在樱花飘落的坡道上，<wbr><span>哪位二次元灵魂正等待与你相遇？</span></p>
+          <p>春天的第一封信，谁会写给你？</p>
         </div>
       </div>
       <div class="setup">
         <div class="ornament"><img src="assets/sakura.svg" alt=""></div>
-        <h2>动漫伴侣契合度测试</h2>
-        <p class="small">共 25 道情境题 · 生成深度恋爱报告与 TA 的专属情书</p>
+        <h2 id="modeTitle">动漫伴侣契合度测试</h2>
+        <p class="small" id="intro"></p>
+        <div id="modes" class="tabs" role="group" aria-label="测试方式"></div>
+        <div id="other"></div>
         <div class="nick-box">
-          <label class="nick-label" for="nickInput">你的称呼 <small>（选填，将写入 TA 的亲笔信）</small></label>
-          <input id="nickInput" class="nick-input" type="text" maxlength="12" placeholder="例如：阿昊 / 旅人（留空亦可）" autocomplete="off">
+          <label class="nick-label" for="nickInput">信中的称呼 <small>选填</small></label>
+          <input id="nickInput" class="nick-input" type="text" maxlength="12" placeholder="希望 TA 怎么称呼你？" autocomplete="off">
         </div>
         <fieldset>
-          <legend>期望匹配的伴侣方向</legend>
-          <label><input type="radio" name="gender" value="female"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M12 16v6M8.5 19h7"/></svg>女生角色</label>
-          <label><input type="radio" name="gender" value="male"><svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="6.5"/><path d="M14 10l7-7m-7 0h7v7"/></svg>男生角色</label>
-          <label><input type="radio" name="gender" value="all"><svg viewBox="0 0 24 24"><path d="M12 12C8 5 2 5 2 12s6 7 10 0 10-7 10 0-6 7-10 0Z"/></svg>不限性别 <small>· 纯看灵魂共鸣</small></label>
+          <legend>想遇见谁？</legend>
+          <label><input type="radio" name="gender" value="female"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M12 16v6M8.5 19h7"/></svg>女生</label>
+          <label><input type="radio" name="gender" value="male"><svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="6.5"/><path d="M14 10l7-7m-7 0h7v7"/></svg>男生</label>
+          <label><input type="radio" name="gender" value="all"><svg viewBox="0 0 24 24"><path d="M12 12C8 5 2 5 2 12s6 7 10 0 10-7 10 0-6 7-10 0Z"/></svg>不限</label>
         </fieldset>
         <button class="primary" data-action="start"></button>
         <div id="resume"></div>
       </div>
     </section>
-    <div class="credit"><span id="total"></span> · 源自萌娘百科 &amp; Bangumi 设定</div>
+    <div id="daily"></div>
+    <div class="credit"><span id="total"></span> · 仅供娱乐　<button class="link" data-action="info">测试说明与来源</button></div>
   </template>
 </body>
 </html>
