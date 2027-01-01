@@ -112,3 +112,12 @@ dialog:has(.viewer){padding:10px 14px}
 .steps i{flex:1;height:5px;border-radius:6px;background:#eedee0}
 .steps .chosen{background:var(--rose)}
 .steps+small{display:block;color:#92465f;font-size:14px}
+.name-entry{display:flex;align-items:stretch;gap:8px;margin:6px 0 14px}
+.name-entry input{flex:1;min-width:0;margin:0;font-size:16px;padding:9px 14px}
+.name-entry button{padding:9px 17px;white-space:nowrap}
+.encounter .greeting{margin-top:8px;overflow-wrap:anywhere}
+.encounter h2{margin:3px 0;color:var(--rose)}
+.encounter .portrait img:not([data-back]){height:clamp(200px,48dvh,540px)}
+.encounter .serif{font-size:18px;margin:18px 0}
+.encounter details{margin:20px 0 0}
+@media(max-width:360px){.name-entry input,.name-entry button{padding-inline:10px}}

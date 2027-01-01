@@ -80,13 +80,52 @@ function actionText(m){
 function home(){
  show(`<div class="panel hero"><section class="cover"><div class="kicker">SAKURA SLOPE</div><h1>樱花坡道的邂逅</h1>春天的第一封信，谁会写给你？</section>
  <section class="setup"><div class="kicker">✿　MEMORY ALBUM</div><h2>哪一刻，TA 会心动？</h2>
- <p>选出 ${goal} 件你愿意做的小事，选满后自动揭晓谁会为你心动。</p>
- <label><small>信中的称呼 · 选填</small><input maxlength="12" placeholder="希望 TA 怎么称呼你？" oninput="db.nick=this.value;save()"></label>
+ <p>输入名字随机遇见一位角色，或选出 ${goal} 件你愿意做的小事，看看谁会为你心动。</p>
+ <form id="nameMatch">
+ <label for="nickname"><small>你的名字 · 也可以用昵称</small></label>
+ <div class="name-entry"><input id="nickname" maxlength="12" enterkeyhint="go" placeholder="怎么称呼你？" required>
+ <button class="primary" type="submit">随机匹配</button></div>
+ </form>
  <small>想遇见谁？</small><div class="group">${['all','female','male'].map((g,i)=>`<button class="soft ${db.gender===g?'on':''}" onclick="db.gender='${g}';save();home()">${['不限','女生','男生'][i]}</button>`).join('')}</div>
  <button class="primary full" onclick="start()">${db.draft?.ids.length===goal?'查看邂逅结果':db.draft?'继续选择 · '+db.draft.ids.length+' / '+goal:'开始邂逅　→'}</button>
  <div class="group"><button onclick="catalog()">指定角色</button><button onclick="start('pair')">双人共鸣</button></div>
  </section></div><p class="muted">300 位角色　·　60 个心动瞬间　·　同人创作，仅供娱乐</p>`);
- $('input').value=db.nick||'';
+ const nickname=$('#nickname');
+ nickname.value=db.nick||'';
+ nickname.oninput=()=>{nickname.setCustomValidity('');db.nick=nickname.value;save()};
+ $('#nameMatch').onsubmit=e=>{
+  e.preventDefault();
+  const nick=nickname.value.trim();
+  if(!nick){nickname.setCustomValidity('请输入名字或昵称');nickname.reportValidity();return}
+  db.nick=nick;
+  randomMatch(nick,db.gender);
+ };
+}
+function remember(record){
+ db.records.unshift(record);
+ db.records.length=Math.min(15,db.records.length);
+ save();
+}
+function randomMatch(nick,gender,previous){
+ const pool=roster.filter(c=>gender==='all'||c.gender===gender);
+ const choices=pool.length>1?pool.filter(c=>c.id!==previous):pool;
+ const c=choices[Math.floor(Math.random()*choices.length)];
+ const record={mode:'random',nick,gender,choices:[c.id]};
+ remember(record);
+ randomResult(record);
+}
+function randomResult(record){
+ const c=roster.find(c=>c.id===record.choices[0]);
+ show(`<section class="panel narrow encounter">
+ <div class="kicker">✿　随机邂逅</div>
+ <div class="greeting"><bdi>${escapeText(record.nick)}</bdi>，你在樱花坡道遇见了</div>
+ <h2>${c.name}</h2><small>《${c.anime}》</small>
+ <button class="portrait" aria-label="查看完整立绘" onclick="zoom('${c.id}')">${img(c)}</button>
+ <p class="serif">「${escapeText(c.quote)}」</p>
+ <div class="group"><button class="soft" onclick="home()">回到坡道</button><button class="primary" id="redraw">再抽一次</button></div>
+ <details><summary>和${c.name}相处的小事</summary>${c.loveStyle}</details>
+ </section>`);
+ $('#redraw').onclick=()=>randomMatch(record.nick,record.gender,c.id);
 }
 function start(mode='',fresh=false,previous=null){
  finished=false;
@@ -153,9 +192,11 @@ function finish(){
  show(`<div class="panel narrow"><h2>双人共鸣</h2><p>共同选择了 ${shared.length} 幕</p>${shared.map(i=>'<h3>'+say(cards[i].title)+'</h3>'+say(cards[i].body)).join('')}<p>共同偏好 · ${common.join('、')||'各有各的心动'}</p>${[first,session].map((s,j)=>'<p>第 '+(j+1)+' 位 · '+s.ids.map(i=>say(cards[i].title)).join('、')+'</p>').join('')}<button onclick="home()">返回首页</button></div>`);return}
  let results=roster.filter(c=>session.mode?session.mode===c.id:db.gender==='all'||db.gender===c.gender).map(c=>evaluate(c,session)).sort((a,b)=>b.match-a.match||a.c.id.localeCompare(b.c.id));
  const record={...session,choices:results.slice(0,3).map(r=>r.c.id),nick:db.nick||''};
- db.records.unshift(record);db.records.length=Math.min(15,db.records.length);if(!session.mode)delete db.draft;save();report(record);viewArt(record.choices[0],false,true)
+ if(!session.mode)delete db.draft;
+ remember(record);report(record);viewArt(record.choices[0],false,true)
 }
 function report(record,k=0){
+ if(record.mode==='random')return randomResult(record);
  current=record;
  const c=roster.find(c=>c.id===record.choices[k]),r=evaluate(c,record),m=r.best;
  const guide=Letter.guide(r);
@@ -175,7 +216,9 @@ function report(record,k=0){
 }
 function journal(){
  show('<div class="panel narrow"><h2>邂逅足迹</h2><small>仅保留本机最近 15 次邂逅</small>'+db.records.map((r,i)=>{
- const c=roster.find(c=>c.id===r.choices[0]);return `<button class="record" onclick="report(db.records[${i}])">${img(c)}${c.name} · ${cards[r.star??r.ids[0]].title.replaceAll('她',c.gender==='male'?'他':'她')}</button>`}).join('')+(db.records.length?'<button onclick="if(confirm(\'清空所有足迹？\')){db.records=[];save();journal()}">清空足迹</button>':'<p>还没有留下足迹</p>')+'<button onclick="home()">返回首页</button></div>')
+ const c=roster.find(c=>c.id===r.choices[0]);
+ const label=r.mode==='random'?'随机邂逅':cards[r.star??r.ids[0]].title.replaceAll('她',c.gender==='male'?'他':'她');
+ return `<button class="record" onclick="report(db.records[${i}])">${img(c)}${c.name} · ${label}</button>`}).join('')+(db.records.length?'<button onclick="if(confirm(\'清空所有足迹？\')){db.records=[];save();journal()}">清空足迹</button>':'<p>还没有留下足迹</p>')+'<button onclick="home()">返回首页</button></div>')
 }
 function catalog(fav=false){
  show(`<h2>${fav?'精选立绘':'全角色图鉴'}</h2><div class="group"><button onclick="catalog(${!fav})">${fav?'角色资料':'浏览大图'}</button><button id="favorites">♡ 我的收藏</button></div>
