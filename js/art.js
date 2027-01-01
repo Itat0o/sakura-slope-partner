@@ -252,8 +252,8 @@ const portraits={
     "small": "https://safebooru.org/samples/3078/sample_d4ff2a8ca45ac698a87a8195890548de863a3ff9.jpg"
   },
   "vladilena-milize": {
-    "url": "https://safebooru.org/images/575/7eabe9087f1e73cbe6f9c5ea4ed7e386ab15951f.jpg",
-    "small": "https://safebooru.org/samples/575/sample_7eabe9087f1e73cbe6f9c5ea4ed7e386ab15951f.jpg"
+    "url": "https://safebooru.org/images/3856/716e37c1ff7f4d0c6f14e4d551fb4b4837d63a5c.jpg",
+    "small": "https://safebooru.org/samples/3856/sample_716e37c1ff7f4d0c6f14e4d551fb4b4837d63a5c.jpg"
   },
   "oumae-kumiko": {
     "url": "https://safebooru.org/images/847/28c8456ed77210d2abaf52799bc6ada037c3a94a.png",
