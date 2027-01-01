@@ -106,10 +106,9 @@ function remember(record){
  db.records.length=Math.min(15,db.records.length);
  save();
 }
-function randomMatch(nick,gender,previous){
+function randomMatch(nick,gender){
  const pool=roster.filter(c=>gender==='all'||c.gender===gender);
- const choices=pool.length>1?pool.filter(c=>c.id!==previous):pool;
- const c=choices[Math.floor(Math.random()*choices.length)];
+ const c=pool[Math.floor(Math.random()*pool.length)];
  const record={mode:'random',nick,gender,choices:[c.id]};
  remember(record);
  randomResult(record);
@@ -125,7 +124,7 @@ function randomResult(record){
  <div class="group"><button class="soft" onclick="home()">回到坡道</button><button class="primary" id="redraw">再抽一次</button></div>
  <details><summary>和${c.name}相处的小事</summary>${c.loveStyle}</details>
  </section>`);
- $('#redraw').onclick=()=>randomMatch(record.nick,record.gender,c.id);
+ $('#redraw').onclick=()=>randomMatch(record.nick,record.gender);
 }
 function start(mode='',fresh=false,previous=null){
  finished=false;
