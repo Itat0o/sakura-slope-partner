@@ -78,11 +78,11 @@ async function drawPoster(result,ideal,nick,shape='vertical',theme='photo',homeU
   if(!square){g.fillStyle=rule;g.fillRect(b-50,a-20,2,84)}
   text('契 合 度',x,a,28,w,muted);
   text(score.toFixed(1)+'%',x,a+69,63,square?w:w*.34,rose,true);
-  text('你的恋爱人格',b,t,28,W-margin-b,muted);
+  text('心动偏好',b,t,28,W-margin-b,muted);
   text(ideal.persona.title,b,t+64,42,W-margin-b,ink,true);
 
   // The closing line stands alone and can be printed without cutting off a sentence.
-  const closing=letter?Letter.compose(result,ideal,nick).paragraphs.slice(-1)[0]:'';
+  const closing=c.quote;
   const sentence=letter?closing.match(/[^。！？]+[。！？]$/)?.[0]||c.quote:c.quote;
   const left=land?x:margin,width=W-margin-left,y=land?534:square?814:1225;
   const max=width-90;
@@ -120,3 +120,4 @@ async function drawPoster(result,ideal,nick,shape='vertical',theme='photo',homeU
   matrix.forEach((row,y)=>row.forEach((on,col)=>{if(on)g.fillRect(leftQR+(col+4)*cell,topQR+(y+4)*cell,cell,cell)}));
   return canvas.toDataURL('image/png');
 }
+
